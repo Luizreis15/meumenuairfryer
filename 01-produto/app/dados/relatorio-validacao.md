@@ -1,0 +1,83 @@
+# Base do app — relatório de validação (receitas.json)
+
+- Objetos: **180** · JSON válido (relido após gravar) · ids únicos: 180
+- Categorias: Café da manhã e brunches 25 · Lanches e petiscos 30 · Proteínas 40 · Legumes e acompanhamentos 30 · Refeições completas e jantares 35 · Sobremesas 20
+- Heroínas marcadas: **14** — Omelete de queijo e tomate no ramequim; Pão de queijo de frigideira de ar; Coxinha de frango sem fritura profunda; Dadinho de tapioca com queijo coalho; Frango crocante com páprica defumada; Coxinha da asa com alho e limão; Almôndegas de carne com molho de tomate rápido; Tilápia com crosta de ervas e limão; Batata rústica com alecrim e sal grosso; Legumes assados da semana; Escondidinho de batata com frango desfiado; Frango com batata rústica e alecrim; Banana caramelizada com canela; Bolo de cenoura com cobertura de chocolate
+- Ingredientes no total: 1774 · passos de preparo: 1194
+- Receitas com espera declarada à parte: 49 (tempo_espera_min); sem tempo quantificado na ficha: 9
+- Temperaturas múltiplas (etapas): 14 receitas com temperatura_c em lista + temperatura_descricao
+- Quantidades não numéricas (texto da ficha, ex. 'a gosto'): 74
+- Ingredientes em secao_mercado 'outros': 36 ocorrências, 17 itens distintos
+- Erros de validação: **0**
+
+## Lacunas (campo null ou sem dado na ficha)
+- Ovo cozido no cesto para a semana · tempo_espera_min: espera sem tempo na ficha: resfriamento em água fria
+- Bife acebolado com mandioca dourada · tempo_espera_min: espera sem tempo na ficha: o cozimento prévio da mandioca no fogão
+- Costelinha suína com batata-doce · tempo_espera_min: espera sem tempo na ficha: o cozimento prévio da costelinha na pressão
+- Frango à parmegiana com purê de batata · tempo_espera_min: espera sem tempo na ficha: o cozimento das batatas do purê
+- Escondidinho de mandioca com carne-seca · tempo_espera_min: espera sem tempo na ficha: o dessalgue prévio da carne-seca conforme a embalagem
+- Frango com quiabo sem baba e angu mole · tempo_espera_min: espera sem tempo na ficha: o cozimento do angu no fogão em paralelo
+- Pudim de leite em ramequins · tempo_espera_min: espera sem tempo na ficha: resfriamento
+- Mousse assada de maracujá · tempo_espera_min: espera sem tempo na ficha: resfriamento
+- Torta de limão em porções · tempo_espera_min: espera sem tempo na ficha: resfriamento
+
+## Itens em 'outros' (seção de mercado)
+- Água ×10
+- Água quente ×7
+- Água bem gelada ×3
+- Água para selar as bordas ×2
+- Água para cozinhar ×2
+- Água para hidratar ×1
+- Caldo do cozimento do frango (ou água) ×1
+- Água morna (não quente) ×1
+- Água quente para hidratar ×1
+- Caldo do cozimento do frango ×1
+- Água bem gelada (ou água com gás gelada) ×1
+- Água morna ×1
+- Água fria com gelo ×1
+- Água para a pressão ×1
+- Água quente ou caldo de carne ×1
+- Água fria ×1
+- água quente ×1
+
+## Quantidades não numéricas (amostra)
+- Omelete de queijo e tomate no ramequim · Manteiga ou azeite para untar: 10 g / 10 ml
+- Omelete de queijo e tomate no ramequim · Sal e pimenta-do-reino: 3 g / a gosto
+- Ovos mexidos cremosos com cebolinha · Sal e pimenta-do-reino: 3 g / a gosto
+- Torrada francesa com mel e morango · Mel e morangos fatiados para servir: a gosto
+- Inhame assado com ervas · Sal e pimenta-do-reino: 5 g / a gosto
+- Frittata de legumes da geladeira · Sal, pimenta-do-reino e cheiro-verde: a gosto
+- Ovo pochê no ramequim com espinafre · Manteiga ou azeite: 10 g / 10 ml
+- Ovo pochê no ramequim com espinafre · Sal e pimenta-do-reino: a gosto
+- Panqueca de banana com aveia · Óleo ou manteiga para untar as forminhas: 10 ml / 10 g
+- Esfirra aberta de queijo do café · Orégano e cheiro-verde: a gosto
+- Croissant de presunto e queijo · Farinha de trigo para abrir a massa: o bastante para polvilhar
+- Maçã assada com granola e iogurte · Mel (opcional): a gosto
+- Mingau de aveia assado com frutas vermelhas · Açúcar mascavo ou mel: 40 g / 45 ml
+- Sanduíche de ovo, queijo e tomate no pão sírio · Sal e pimenta-do-reino: a gosto
+- Coxinha de frango sem fritura profunda · Pimenta-do-reino: a gosto
+- Coxinha de frango sem fritura profunda · Ovos batidos com leite: 2 un (cerca de 100 g) + 30 ml de leite
+- Coxinha de frango sem fritura profunda · Óleo em spray culinário ou pincelado: o bastante para umedecer a casca
+- Bolinha de queijo com orégano · Ovos batidos com leite: 2 un (cerca de 100 g) + 30 ml de leite
+- Bolinha de queijo com orégano · Óleo em spray culinário ou pincelado: o bastante para umedecer a casca
+- Pastel de queijo de massa pronta · Gema batida com leite para pincelar (opcional): 1 gema + 15 ml de leite
+- Pastel de queijo de massa pronta · Óleo em spray culinário ou pincelado: o bastante para umedecer a massa
+- Pastel de carne moída com cheiro-verde · Pimenta-do-reino: a gosto
+- Pastel de carne moída com cheiro-verde · Óleo em spray culinário ou pincelado: o bastante para umedecer a massa
+- Esfirra fechada de carne · Pimenta-do-reino ou pimenta síria: a gosto
+- Esfirra fechada de carne · Gema batida com leite: 1 gema + 15 ml de leite
+- Esfirra fechada de carne · Farinha de trigo ou fubá fino para polvilhar a bancada: o bastante para não grudar
+- Kibe assado com hortelã · Óleo em spray culinário ou pincelado: o bastante para umedecer a superfície
+- Bolinho de arroz com queijo · Pimenta-do-reino: a gosto
+- Bolinho de arroz com queijo · Óleo em spray culinário ou pincelado: o bastante para umedecer a superfície
+- Bolinho de mandioca com carne seca · Farinha de trigo (só se a massa pedir): até 60 g
+- Bolinho de mandioca com carne seca · Ovos batidos com leite: 2 un (cerca de 100 g) + 30 ml de leite
+- Bolinho de mandioca com carne seca · Óleo em spray culinário ou pincelado: o bastante para umedecer a casca
+- Chips de abobrinha com parmesão · Sal para desidratar + 1 pitada para o empanado: 5 g + 1 g
+- Chips de abobrinha com parmesão · Pimenta-do-reino: a gosto
+- Chips de abobrinha com parmesão · Óleo em spray culinário ou pincelado: o bastante para umedecer o empanado
+- Dadinho de tapioca com queijo coalho · Pimenta-do-reino: a gosto
+- Dadinho de tapioca com queijo coalho · Óleo em spray culinário ou pincelado: o bastante para umedecer os dadinhos
+- Pão de alho com queijo na baguete · Pimenta-do-reino: a gosto
+- Bruschetta de tomate e manjericão · Pimenta-do-reino: a gosto
+- Pizza de pão sírio com muçarela e tomate · Sal: a gosto

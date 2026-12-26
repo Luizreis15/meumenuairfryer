@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Menu Air Fryer — prints do produto por dentro</title>
+<style>
+:root{--creme:#FBF6EC;--papel:#FFFDF8;--oliva:#5B6B3F;--oliva-esc:#42502C;--terra:#C4552D;--tinta:#2B241A;--muted:#7A6F5F;--linha:#E8DCC8;--ok:#3E7C4F}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(circle at 12% 0%,#F3E3C2,transparent 45%),radial-gradient(circle at 92% 10%,#E4E7CF,transparent 40%),var(--creme);color:var(--tinta)}
+.palco{display:flex;gap:34px;justify-content:center;align-items:flex-start;padding:44px 30px;flex-wrap:wrap}
+.bloco{text-align:center}
+.legenda{font-weight:900;font-size:19px;margin-top:18px}
+.legenda span{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:4px}
+.fone{width:360px;height:792px;background:var(--creme);border:11px solid #241D14;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 34px 64px rgba(66,52,28,.32);text-align:left}
+.tela{padding:22px 18px 84px;height:100%;overflow:hidden}
+.marca{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);font-weight:900;display:flex;align-items:center;gap:8px}
+.marca:before{content:"";width:26px;height:26px;border-radius:9px;background:linear-gradient(145deg,var(--terra),#E07B45)}
+h1{font-family:Georgia,serif;font-size:29px;line-height:1.08;margin:12px 0 6px}
+h1 em{font-style:normal;color:var(--oliva)}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0}
+.hero{position:relative;margin-top:16px;border-radius:24px;overflow:hidden;box-shadow:0 20px 36px rgba(66,80,44,.28)}
+.hero img{width:100%;height:168px;object-fit:cover;display:block}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(38,32,18,.74))}
+.chip{position:absolute;z-index:2;top:13px;background:rgba(255,253,248,.95);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:900;color:var(--terra)}
+.chip.r{right:13px;color:var(--ok)}
+.stats{position:absolute;z-index:2;left:14px;right:14px;bottom:13px;display:flex;gap:8px;color:#fff}
+.stats div{flex:1;background:rgba(255,253,248,.17);border:1px solid rgba(255,255,255,.38);border-radius:14px;padding:8px;text-align:center;backdrop-filter:blur(8px)}
+.stats b{display:block;font-family:Georgia,serif;font-size:20px;line-height:1}
+.stats span{font-size:10px;letter-spacing:.07em;text-transform:uppercase}
+.cats{display:flex;gap:9px;margin-top:16px}
+.cats figure{flex:1;margin:0;border-radius:16px;overflow:hidden;position:relative}
+.cats img{width:100%;height:88px;object-fit:cover;display:block}
+.cats figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 8px;color:#fff;font-size:11.5px;font-weight:800;background:linear-gradient(180deg,transparent,rgba(38,32,18,.85))}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.card{background:var(--papel);border-radius:19px;overflow:hidden;box-shadow:0 13px 26px rgba(84,64,32,.14)}
+.card .foto{position:relative}.card img{width:100%;height:88px;object-fit:cover;display:block}
+.badge{position:absolute;left:8px;bottom:8px;background:rgba(43,36,26,.85);color:#fff;font-size:11px;font-weight:900;padding:5px 9px;border-radius:999px}
+.card .corpo{padding:11px}
+.nome{font-family:Georgia,serif;font-weight:700;font-size:15px;line-height:1.25}
+.meta{color:var(--muted);font-size:11.5px;margin-top:4px}
+.btn{margin-top:9px;background:var(--terra);color:#fff;border-radius:11px;padding:9px;text-align:center;font-weight:900;font-size:12.5px;box-shadow:0 9px 18px rgba(196,85,45,.30)}
+.nav{position:absolute;left:16px;right:16px;bottom:15px;background:rgba(43,36,26,.95);border-radius:999px;display:flex;padding:7px;box-shadow:0 18px 34px rgba(43,36,26,.35)}
+.nav span{flex:1;text-align:center;color:#D8CDB8;font-size:12.5px;font-weight:900;padding:9px 2px;border-radius:999px}
+.nav .ativo{background:var(--terra);color:#fff}
+.foto-grande{width:100%;height:214px;object-fit:cover;border-radius:24px;display:block;box-shadow:0 20px 38px rgba(84,64,32,.24)}
+.etiquetas{display:flex;gap:8px;margin:14px 0}
+.etiquetas span{background:#EEF0DF;color:var(--oliva-esc);font-weight:900;font-size:11px;padding:7px 10px;border-radius:999px}
+h2{font-family:Georgia,serif;font-size:26px;margin:0 0 4px}
+h3{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--terra);margin:18px 0 9px}
+ul,ol{margin:0;padding-left:19px;line-height:1.7;font-size:14.5px}
+.seguranca{background:#F6ECD9;border-radius:15px;padding:13px 14px;font-size:13.5px;line-height:1.5;margin-top:16px}
+.dia{background:var(--papel);border-radius:18px;padding:9px;margin-bottom:8px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 22px rgba(84,64,32,.11);border-left:6px solid var(--terra)}
+.dia img{width:52px;height:52px;object-fit:cover;border-radius:13px}
+.dia .rot{font-weight:900;width:62px;font-size:13.5px}
+.dia .prato{flex:1;font-size:13.5px;line-height:1.3}.dia small{display:block;color:var(--muted);margin-top:2px}
+.dia.livre{border-left-color:var(--linha);color:var(--muted)}
+.grupo{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:900;margin:16px 0 8px}
+.item{background:var(--papel);border-radius:14px;padding:10px 13px;margin-bottom:7px;display:flex;align-items:center;gap:11px;font-size:14.5px;box-shadow:0 8px 17px rgba(84,64,32,.09)}
+.caixa{width:20px;height:20px;border:2px solid var(--oliva);border-radius:6px;flex:0 0 auto}
+.caixa.feito{background:var(--ok);border-color:var(--ok);color:#fff;text-align:center;font-size:13px;line-height:17px;font-weight:900}
+.item .qtd{margin-left:auto;font-weight:900;color:var(--oliva-esc)}
+.item.riscado{opacity:.45}.item.riscado .n{text-decoration:line-through}
+.resumo{background:linear-gradient(140deg,var(--oliva-esc),var(--oliva) 58%,#7C8B52);color:#fff;border-radius:19px;padding:16px;margin-top:17px;font-size:14.5px;line-height:1.5;box-shadow:0 18px 32px rgba(66,80,44,.30)}
+.resumo b{font-size:17px}
+body.solo .palco{padding:26px}body.solo .bloco{display:none}body.solo .bloco.mostrar{display:block}body.solo .legenda{display:none}
+</style></head><body>
+<div class="palco">
+
+<div class="bloco" data-tela="1"><div class="fone"><div class="tela">
+  <div class="marca">Meu Menu Air Fryer</div>
+  <h1>Tenho <em>frango</em> e 20 minutos. E agora?</h1>
+  <p class="sub">Escolha pelo tempo e pelo ingrediente, monte a semana e saia com a lista pronta.</p>
+  <div class="hero"><img src="img/frango.jpg" alt=""><span class="chip">20 min no cesto</span><span class="chip r">Lista pronta ✓</span>
+    <div class="stats"><div><b>180</b><span>receitas</span></div><div><b>6</b><span>categorias</span></div><div><b>1</b><span>lista só</span></div></div></div>
+  <div class="cats">
+    <figure><img src="img/omelete.jpg" alt=""><figcaption>Café da manhã</figcaption></figure>
+    <figure><img src="img/pao-queijo.jpg" alt=""><figcaption>Lanches</figcaption></figure>
+    <figure><img src="img/bolo-cenoura.jpg" alt=""><figcaption>Sobremesas</figcaption></figure>
+  </div>
+  <div class="grade">
+    <div class="card"><div class="foto"><img src="img/asinha.jpg" alt=""><span class="badge">30 min · 200°C</span></div><div class="corpo"><div class="nome">Coxinha da asa com alho e limão</div><div class="meta">Proteínas · rende 2</div><div class="btn">+ Semana</div></div></div>
+    <div class="card"><div class="foto"><img src="img/legumes.jpg" alt=""><span class="badge">20 min · 200°C</span></div><div class="corpo"><div class="nome">Legumes assados da semana</div><div class="meta">Acompanhamentos · rende 2</div><div class="btn">+ Semana</div></div></div>
+  </div>
+  <div class="nav"><span class="ativo">Receitas</span><span>Semana</span><span>Lista</span></div>
+</div></div><div class="legenda">Catálogo<span>180 receitas com foto, tempo e temperatura</span></div></div>
+
+<div class="bloco" data-tela="2"><div class="fone"><div class="tela">
+  <img class="foto-grande" src="img/frango.jpg" alt="">
+  <div class="etiquetas"><span>Proteínas</span><span>20 min</span><span>200°C</span><span>Rende 2</span></div>
+  <h2>Frango crocante com páprica</h2>
+  <h3>Ingredientes</h3>
+  <ul><li>Peito de frango — 400 g</li><li>Farinha de rosca — 60 g</li><li>Páprica defumada — 1 col. chá</li><li>Ovo — 1 un</li></ul>
+  <h3>Modo de preparo</h3>
+  <ol><li>Corte em tiras grossas e tempere.</li><li>Passe no ovo e na farinha de rosca.</li><li>200°C por 14–16 min, virando na metade.</li></ol>
+  <div class="seguranca"><b>Segurança:</b> centro opaco e suco claro; confira a tira mais grossa.</div>
+  <div class="nav"><span>Receitas</span><span class="ativo">+ Semana</span><span>Lista</span></div>
+</div></div><div class="legenda">Receita passo a passo<span>Quantidade, ponto e segurança em cada prato</span></div></div>
+
+<div class="bloco" data-tela="3"><div class="fone"><div class="tela">
+  <div class="marca">Meu Menu Air Fryer</div>
+  <h1>Sua semana, <em>montada</em></h1>
+  <p class="sub">Um toque em cada receita e o jantar da semana deixa de ser improviso.</p>
+  <div style="height:16px"></div>
+  <div class="dia"><div class="rot">Segunda</div><img src="img/frango.jpg" alt=""><div class="prato">Frango crocante com páprica<small>20 min · 200°C</small></div></div>
+  <div class="dia"><div class="rot">Terça</div><img src="img/peixe.jpg" alt=""><div class="prato">Tilápia com crosta de ervas<small>15 min · 190°C</small></div></div>
+  <div class="dia"><div class="rot">Quarta</div><img src="img/almondegas.jpg" alt=""><div class="prato">Almôndegas com molho rápido<small>30 min · 200°C</small></div></div>
+  <div class="dia"><div class="rot">Quinta</div><img src="img/legumes.jpg" alt=""><div class="prato">Legumes assados da semana<small>20 min · 200°C</small></div></div>
+  <div class="dia"><div class="rot">Sexta</div><img src="img/escondidinho.jpg" alt=""><div class="prato">Escondidinho de batata e frango<small>35 min · 190°C</small></div></div>
+  <div class="dia"><div class="rot">Sábado</div><img src="img/asinha.jpg" alt=""><div class="prato">Coxinha da asa com alho e limão<small>30 min · 200°C</small></div></div>
+  <div class="dia livre"><div class="rot">Domingo</div><div class="prato">Dia livre — ou sobremesa?</div></div>
+  <div class="nav"><span>Receitas</span><span class="ativo">Semana · 6</span><span>Lista</span></div>
+</div></div><div class="legenda">Planejamento semanal<span>Modelos prontos editáveis de 7 e 30 dias</span></div></div>
+
+<div class="bloco" data-tela="4"><div class="fone"><div class="tela">
+  <div class="marca">Meu Menu Air Fryer</div>
+  <h1>Lista de compras <em>pronta</em></h1>
+  <p class="sub">Quantidades somadas da semana, para 2 pessoas, por seção do mercado.</p>
+  <div class="grupo">Açougue</div>
+  <div class="item"><span class="caixa feito">✓</span><span class="n">Peito de frango</span><span class="qtd">700 g</span></div>
+  <div class="item"><span class="caixa"></span><span class="n">Filé de tilápia</span><span class="qtd">400 g</span></div>
+  <div class="item"><span class="caixa"></span><span class="n">Carne moída</span><span class="qtd">500 g</span></div>
+  <div class="grupo">Hortifruti e ovos</div>
+  <div class="item riscado"><span class="caixa feito">✓</span><span class="n">Batata</span><span class="qtd">1,3 kg</span></div>
+  <div class="item"><span class="caixa"></span><span class="n">Abobrinha</span><span class="qtd">2 un</span></div>
+  <div class="item"><span class="caixa"></span><span class="n">Limão</span><span class="qtd">3 un</span></div>
+  <div class="item"><span class="caixa"></span><span class="n">Ovo</span><span class="qtd">6 un</span></div>
+  <div class="grupo">Mercearia</div>
+  <div class="item"><span class="caixa"></span><span class="n">Farinha de rosca</span><span class="qtd">100 g</span></div>
+  <div class="item"><span class="caixa"></span><span class="n">Molho de tomate</span><span class="qtd">200 g</span></div>
+    <div class="nav"><span>Receitas</span><span>Semana</span><span class="ativo">Lista · 14</span></div>
+</div></div><div class="legenda">Lista consolidada<span>Por porções, riscável e compartilhável</span></div></div>
+
+</div>
+<script>
+const t=new URLSearchParams(location.search).get("tela");
+if(t){document.body.classList.add("solo");document.querySelector(`[data-tela="${t}"]`).classList.add("mostrar")}
+</script>
+</body></html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#42502C">
+<title>Meu Menu Air Fryer — app</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--creme:#FBF6EC;--oliva:#5B6B3F;--oliva-escuro:#42502C;--terracota:#C4552D;--tinta:#2B241A;--cartao:#FFFDF7;--linha:#E7DCC4;--suave:#7A6F5C}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--creme);color:var(--tinta);padding-bottom:86px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font:inherit}
+/* ---------- acesso (token) ---------- */
+#acesso{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;background:linear-gradient(180deg,#42502C 0%,#5B6B3F 55%,#FBF6EC 55.2%)}
+#acesso .marca{color:var(--creme);text-align:center;margin-bottom:26px}
+#acesso .marca .selo{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;background:var(--creme);color:var(--oliva-escuro);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:40px;font-weight:bold;position:relative}
+#acesso .marca .selo::after{content:"";position:absolute;top:6px;right:8px;width:13px;height:13px;border-radius:50%;background:var(--terracota)}
+#acesso h1{font-size:30px;line-height:1.15}
+#acesso .marca p{opacity:.88;margin-top:8px;font-size:15px}
+.cartao-acesso{background:var(--cartao);border:1px solid var(--linha);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(43,36,26,.16)}
+.cartao-acesso label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--oliva-escuro)}
+.cartao-acesso input{width:100%;margin:8px 0 14px;padding:15px;border:1.5px solid var(--linha);border-radius:13px;background:#fff;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.btn-principal{width:100%;padding:16px;border-radius:14px;background:var(--terracota);color:#fff;font-weight:800;font-size:17px}
+.btn-principal:active{transform:scale(.99)}
+#erro-token{color:var(--terracota);font-weight:700;font-size:14px;margin-top:12px;display:none}
+.cartao-acesso .ajuda{font-size:13.5px;color:var(--suave);margin-top:14px;line-height:1.45}
+/* ---------- topo / catálogo ---------- */
+.topo{position:relative;color:var(--creme);overflow:hidden}
+.topo img.fundo{width:100%;height:238px;object-fit:cover}
+.topo .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,36,26,.18),rgba(66,80,44,.88))}
+.topo .conteudo{position:absolute;inset:auto 0 0 0;padding:18px 18px 16px}
+.topo .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F3C9A8}
+.topo h1{font-size:31px;line-height:1.08;margin:4px 0 6px}
+.topo p{font-size:15px;opacity:.94}
+.faixa-stats{display:flex;gap:8px;padding:14px 16px 2px}
+.stat{flex:1;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-family:Georgia,serif;font-size:20px;color:var(--oliva-escuro)}
+.stat span{font-size:11.5px;color:var(--suave);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.busca{padding:14px 16px 4px}
+.busca input{width:100%;padding:15px 16px;border:1.5px solid var(--linha);border-radius:15px;background:#fff;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:1.5px solid var(--oliva);color:var(--oliva-escuro);background:var(--cartao);font-weight:700;font-size:14px}
+.chip.ativo{background:var(--oliva);color:#fff}
+.rotulo-filtro{padding:12px 16px 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
+.card{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(43,36,26,.06);text-align:left;width:100%}
+.card .foto{position:relative}
+.card .foto img{width:100%;height:118px;object-fit:cover}
+.card .fav{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(251,246,236,.94);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--suave);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.card .fav.ativo{color:var(--terracota)}
+.card .corpo{padding:11px 12px 12px}
+.card .cat{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terracota)}
+.card h3{font-size:16.5px;line-height:1.22;margin:3px 0 8px;min-height:40px}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--oliva-escuro)}
+.card .meta span{background:#EFF2E2;border-radius:999px;padding:4px 8px}
+.card .add{margin-top:11px;width:100%;padding:10px;border-radius:11px;background:var(--oliva);color:#fff;font-weight:800;font-size:14px}
+.vazio{padding:44px 28px;text-align:center;color:var(--suave);line-height:1.5}
+.vazio b{color:var(--tinta);font-family:Georgia,serif;font-size:20px;display:block;margin-bottom:6px}
+.contagem{padding:2px 16px 0;font-size:13.5px;color:var(--suave);font-weight:600}
+/* ---------- receita ---------- */
+.receita .foto-grande{position:relative}
+.receita .foto-grande img{width:100%;height:272px;object-fit:cover}
+.receita .voltar{position:absolute;top:14px;left:14px;background:rgba(251,246,236,.95);border-radius:999px;padding:10px 16px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.receita .fav-grande{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(251,246,236,.95);font-size:21px;color:var(--suave);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.receita .fav-grande.ativo{color:var(--terracota)}
+.receita .miolo{padding:18px 18px 8px}
+.receita .cat{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--terracota)}
+.receita h1{font-size:29px;line-height:1.14;margin:5px 0 8px}
+.receita .rendimento{color:var(--suave);font-size:15px}
+.metas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.meta-box{background:var(--cartao);border:1px solid var(--linha);border-radius:15px;padding:11px 8px;text-align:center}
+.meta-box b{display:block;font-size:17px;color:var(--oliva-escuro)}
+.meta-box span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--suave)}
+.receita h2{font-size:22px;margin:22px 0 10px;color:var(--oliva-escuro)}
+.porcoes{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.porcoes span{font-weight:700;font-size:14.5px}
+.seg{display:flex;background:#EFE7D2;border-radius:999px;padding:4px}
+.seg button{padding:8px 20px;border-radius:999px;font-weight:800;color:var(--suave)}
+.seg button.ativo{background:var(--oliva);color:#fff}
+.ingredientes{list-style:none;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.ingredientes li{display:flex;justify-content:space-between;gap:14px;padding:12px 15px;border-bottom:1px solid #F0E7D0;font-size:15.5px}
+.ingredientes li:last-child{border-bottom:none}
+.ingredientes .qtd{font-weight:800;color:var(--oliva-escuro);white-space:nowrap}
+.passos{list-style:none;counter-reset:passo}
+.passos li{counter-increment:passo;position:relative;padding:0 0 18px 50px;font-size:16px;line-height:1.5}
+.passos li::before{content:counter(passo);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--terracota);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.seguranca{background:#FDF0E7;border:1.5px solid #EFC9AE;border-radius:16px;padding:16px;font-size:15px;line-height:1.55}
+.seguranca b{color:var(--terracota)}
+.alergenos{display:flex;gap:7px;flex-wrap:wrap}
+.alergenos span{background:#EFF2E2;color:var(--oliva-escuro);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.receita .acoes{padding:20px 18px 6px}
+.btn-semana{width:100%;padding:16px;border-radius:14px;background:var(--oliva);color:#fff;font-weight:800;font-size:16.5px}
+/* ---------- semana / lista / favoritos ---------- */
+.cabecalho{padding:22px 18px 4px}
+.cabecalho .eyebrow{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--terracota)}
+.cabecalho h1{font-size:29px;margin:4px 0 6px;color:var(--oliva-escuro)}
+.cabecalho p{color:var(--suave);font-size:15px;line-height:1.45}
+.dia{margin:14px 16px 0;background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:14px}
+.dia h2{font-size:18px;color:var(--oliva-escuro);display:flex;justify-content:space-between;align-items:center}
+.dia h2 small{font-family:sans-serif;font-size:12px;color:var(--suave);font-weight:700}
+.dia .nenhuma{color:var(--suave);font-size:14.5px;padding:9px 0 2px}
+.item-semana{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid #F0E7D0}
+.item-semana img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.item-semana .nome{flex:1;font-weight:700;font-size:15px;line-height:1.3;text-align:left}
+.item-semana .nome small{display:block;color:var(--suave);font-weight:600;margin-top:2px}
+.remover{width:34px;height:34px;border-radius:50%;background:#F6E9DC;color:var(--terracota);font-size:17px;font-weight:800;flex:0 0 auto}
+.barra-acoes{padding:18px 16px 4px;display:flex;flex-direction:column;gap:10px}
+.btn-limpar{padding:13px;border-radius:13px;border:1.5px solid var(--linha);background:var(--cartao);font-weight:800;color:var(--suave)}
+.progresso{margin:16px 16px 0;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:15px}
+.progresso .trilho{height:10px;background:#EFE7D2;border-radius:999px;overflow:hidden;margin-top:9px}
+.progresso .preenche{height:100%;background:var(--oliva);border-radius:999px;transition:width .3s}
+.progresso b{color:var(--oliva-escuro)}
+.secao-lista{margin:18px 16px 0}
+.secao-lista h2{font-size:19px;color:var(--oliva-escuro);margin-bottom:9px;text-transform:capitalize}
+.itens-lista{list-style:none;background:var(--cartao);border:1px solid var(--linha);border-radius:16px;overflow:hidden}
+.itens-lista li{display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #F0E7D0;font-size:15.5px}
+.itens-lista li:last-child{border-bottom:none}
+.itens-lista .caixa{width:26px;height:26px;border-radius:8px;border:2px solid var(--oliva);flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px}
+.itens-lista li.riscado .caixa{background:var(--oliva)}
+.itens-lista li.riscado .nome-item{text-decoration:line-through;color:var(--suave)}
+.itens-lista .nome-item{flex:1}
+.itens-lista .qtd{font-weight:800;color:var(--oliva-escuro);white-space:nowrap;font-size:14.5px}
+/* ---------- navegação / folha de dias ---------- */
+nav.inferior{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--oliva-escuro);border-radius:20px;display:flex;padding:8px;box-shadow:0 12px 30px rgba(43,36,26,.35);z-index:40}
+nav.inferior button{flex:1;color:#DCE3C8;font-weight:800;font-size:13px;padding:9px 2px;border-radius:14px;position:relative}
+nav.inferior button .icone{display:block;font-size:20px;margin-bottom:2px}
+nav.inferior button.ativo{background:var(--creme);color:var(--oliva-escuro)}
+nav.inferior .badge{position:absolute;top:2px;right:calc(50% - 24px);background:var(--terracota);color:#fff;font-size:11px;min-width:19px;height:19px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fundo-folha{position:fixed;inset:0;background:rgba(43,36,26,.55);z-index:50;display:none;align-items:flex-end}
+.fundo-folha.aberta{display:flex}
+.folha{background:var(--creme);width:100%;border-radius:24px 24px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+.folha h2{font-size:21px;color:var(--oliva-escuro);margin-bottom:4px}
+.folha p{color:var(--suave);font-size:14.5px;margin-bottom:15px}
+.dias-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.dias-grade button{padding:14px 4px;border-radius:14px;background:var(--cartao);border:1.5px solid var(--linha);font-weight:800;font-size:14px}
+.dias-grade button:active{background:var(--oliva);color:#fff}
+.folha .cancelar{width:100%;margin-top:13px;padding:14px;font-weight:800;color:var(--suave)}
+.aviso{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:104px;background:var(--tinta);color:var(--creme);padding:13px 20px;border-radius:999px;font-weight:700;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.aviso.mostra{opacity:1;transform:translateX(-50%) translateY(0)}
+.oculto{display:none!important}
+@media(min-width:640px){body{max-width:560px;margin:0 auto}nav.inferior{max-width:536px;margin:0 auto}}
+</style>
+</head>
+<body>
+
+<!-- ======== ACESSO POR TOKEN ======== -->
+<section id="acesso" class="oculto">
+  <div class="marca">
+    <div class="selo">M</div>
+    <h1>Meu Menu<br>Air Fryer</h1>
+    <p>180 receitas equilibradas, semana montada<br>e lista de compras pronta.</p>
+  </div>
+  <div class="cartao-acesso">
+    <label for="campo-token">Seu código de acesso</label>
+    <input id="campo-token" type="text" placeholder="MENU-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+    <button class="btn-principal" id="btn-entrar">Entrar no meu menu</button>
+    <p id="erro-token">Código não reconhecido. Confira o e-mail da compra e tente de novo.</p>
+    <p class="ajuda">O código chega no e-mail logo depois da compra. Ele é pessoal: guarde como guarda a chave de casa. Perdeu o código? Fale com o suporte pelo e-mail da compra.</p>
+  </div>
+</section>
+
+<!-- ======== APP ======== -->
+<main id="app" class="oculto">
+  <section id="tela-catalogo"></section>
+  <section id="tela-receita" class="oculto"></section>
+  <section id="tela-semana" class="oculto"></section>
+  <section id="tela-lista" class="oculto"></section>
+  <section id="tela-favoritos" class="oculto"></section>
+</main>
+
+<nav class="inferior oculto" id="nav">
+  <button data-tela="catalogo"><span class="icone">🍳</span>Receitas</button>
+  <button data-tela="semana"><span class="icone">🗓️</span>Semana<span class="badge oculto" id="badge-semana">0</span></button>
+  <button data-tela="lista"><span class="icone">🧺</span>Lista</button>
+  <button data-tela="favoritos"><span class="icone">♥</span>Favoritos</button>
+</nav>
+
+<div class="fundo-folha" id="folha-dias">
+  <div class="folha">
+    <h2 id="folha-titulo">Adicionar à semana</h2>
+    <p id="folha-subtitulo"></p>
+    <div class="dias-grade" id="dias-grade"></div>
+    <button class="cancelar" id="folha-cancelar">Cancelar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   Meu Menu Air Fryer — app PWA (versão local de produção)
+   Fotos: ILUSTRATIVAS de direção visual (img/), reaproveitadas do
+   protótipo por categoria. No produto final entram as fotos
+   próprias das receitas-herói e do catálogo — nenhuma foto aqui
+   deve ser apresentada como o prato testado.
+   ============================================================ */
+
+/* ---------- token ----------
+   DEMONSTRAÇÃO: aceita o token documentado no README.
+   PRODUÇÃO (app.meumenuairfryer.online): trocar validarToken()
+   por chamada ao servidor — ex.:
+     const r = await fetch("/api/validar-token", {method:"POST",
+       headers:{"Content-Type":"application/json"},
+       body: JSON.stringify({token})});
+     return r.ok;
+   O servidor confere o token emitido na compra (checkout/webhook),
+   pode revogar e limitar aparelhos. Nunca validar só no cliente. */
+const TOKEN_DEMO = "<TOKEN-DEMO>";
+async function validarToken(token){
+  return token.trim().toUpperCase() === TOKEN_DEMO;
+}
+
+/* ---------- estado persistido no aparelho ---------- */
+const LS = {
+  get(k, padrao){ try{ const v = localStorage.getItem("mma_"+k); return v===null?padrao:JSON.parse(v);}catch(e){return padrao;} },
+  set(k, v){ try{ localStorage.setItem("mma_"+k, JSON.stringify(v)); }catch(e){} }
+};
+const DIAS = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+let receitas = [], porId = {};
+let semana = LS.get("semana", {});            // {0:[ids],1:[ids],...} 0=segunda
+let favoritos = new Set(LS.get("favoritos", []));
+let riscados = new Set(LS.get("riscados", []));
+let porcoesSemana = LS.get("porcoesSemana", 2);
+let filtros = { busca:"", categoria:"Todas", tempo:0, ingrediente:"" };
+let telaAtual = "catalogo", receitaAberta = null, porcoesReceita = 2, pendenteSemana = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const semAcento = s => String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+/* fotos ilustrativas por categoria (rodízio p/ variedade visual) */
+const FOTOS = {
+  "Café da manhã e brunches": ["omelete","pao-queijo","banana"],
+  "Lanches e petiscos": ["chips","pao-queijo","batata","asinha"],
+  "Proteínas": ["frango","peixe","almondegas","asinha"],
+  "Legumes e acompanhamentos": ["legumes","batata","chips"],
+  "Refeições completas e jantares": ["escondidinho","frango","almondegas","legumes"],
+  "Sobremesas": ["banana","bolo-cenoura"]
+};
+const FOTO_HEROINA = [
+  [/omelete/i,"omelete"],[/pão de queijo/i,"pao-queijo"],[/coxinha de frango/i,"chips"],
+  [/dadinho/i,"pao-queijo"],[/frango crocante/i,"frango"],[/coxinha da asa/i,"asinha"],
+  [/almôndegas/i,"almondegas"],[/tilápia/i,"peixe"],[/batata rústica com alecrim e sal/i,"batata"],
+  [/legumes assados/i,"legumes"],[/escondidinho/i,"escondidinho"],
+  [/frango com batata/i,"frango"],[/banana caramelizada/i,"banana"],[/bolo de cenoura/i,"bolo-cenoura"]
+];
+function fotoDe(r){
+  if(r.heroina){ for(const [re,f] of FOTO_HEROINA) if(re.test(r.nome)) return "img/"+f+".jpg"; }
+  const pool = FOTOS[r.categoria] || ["frango"];
+  let h=0; for(const c of r.id) h=(h*31+c.charCodeAt(0))>>>0;
+  return "img/"+pool[h%pool.length]+".jpg";
+}
+function porcoesBase(r){
+  const m = String(r.rendimento).match(/(\d+)\s*porç/);
+  if(m) return parseInt(m[1],10);
+  const f = String(r.rendimento).match(/(\d+)\s*fatias/);
+  return f ? parseInt(f[1],10) : 4;
+}
+const tempoTotal = r => Array.isArray(r.tempo_total_min) ? r.tempo_total_min[1] : r.tempo_total_min;
+const tempoTexto = r => {
+  const t=r.tempo_total_min;
+  return Array.isArray(t) ? (t[0]===t[1]? t[0]+" min" : t[0]+"–"+t[1]+" min") : t+" min";
+};
+const tempTexto = r => Array.isArray(r.temperatura_c) ? r.temperatura_c.join(" → ")+" °C" : r.temperatura_c+" °C";
+function fmtQtd(q){
+  if(typeof q !== "number") return q;
+  let v = Math.round(q*10)/10;
+  if(v>=100) v = Math.round(v/5)*5;
+  return String(v).replace(".",",");
+}
+function qtdEscalada(ing, fator){
+  if(typeof ing.quantidade === "number")
+    return fmtQtd(ing.quantidade*fator) + (ing.unidade ? " "+ing.unidade : "");
+  return String(ing.quantidade); // texto da ficha (ex.: "a gosto") não recalcula
+}
+let avisoTimer;
+function avisar(msg){
+  const a=$("#aviso"); a.textContent=msg; a.classList.add("mostra");
+  clearTimeout(avisoTimer); avisoTimer=setTimeout(()=>a.classList.remove("mostra"),2600);
+}
+
+/* ---------- navegação ---------- */
+function mostrar(tela){
+  telaAtual=tela;
+  for(const t of ["catalogo","receita","semana","lista","favoritos"])
+    $("#tela-"+t).classList.toggle("oculto", t!==tela);
+  document.querySelectorAll("nav.inferior button").forEach(b=>
+    b.classList.toggle("ativo", b.dataset.tela===tela || (tela==="receita"&&b.dataset.tela==="catalogo")));
+  const total = Object.values(semana).reduce((s,a)=>s+a.length,0);
+  const badge=$("#badge-semana"); badge.textContent=total; badge.classList.toggle("oculto", total===0);
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav.inferior button").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.tela==="semana") renderSemana();
+  if(b.dataset.tela==="lista") renderLista();
+  if(b.dataset.tela==="favoritos") renderFavoritos();
+  mostrar(b.dataset.tela);
+}));
+
+/* ---------- catálogo ---------- */
+const CATEGORIAS = ["Todas","Café da manhã e brunches","Lanches e petiscos","Proteínas","Legumes e acompanhamentos","Refeições completas e jantares","Sobremesas"];
+const ING_RAPIDOS = ["frango","carne","ovo","queijo","batata","peixe","banana","chocolate"];
+function filtradas(){
+  const b=semAcento(filtros.busca), ing=semAcento(filtros.ingrediente);
+  return receitas.filter(r=>{
+    if(filtros.categoria!=="Todas" && r.categoria!==filtros.categoria) return false;
+    if(filtros.tempo && tempoTotal(r)>filtros.tempo) return false;
+    if(b && !semAcento(r.nome+" "+r.categoria+" "+r.tags.join(" ")).includes(b)) return false;
+    if(ing && !r.ingredientes.some(i=>semAcento(i.item).includes(ing))) return false;
+    return true;
+  });
+}
+function cardHTML(r){
+  const fav = favoritos.has(r.id);
+  return `<article class="card">
+    <div class="foto"><img src="${fotoDe(r)}" alt="" loading="lazy">
+      <button class="fav ${fav?"ativo":""}" data-fav="${r.id}" aria-label="Favoritar">${fav?"♥":"♡"}</button></div>
+    <div class="corpo">
+      <div class="cat">${esc(r.categoria.split(" e ")[0])}</div>
+      <h3 data-abrir="${r.id}">${esc(r.nome)}</h3>
+      <div class="meta"><span>⏱ ${tempoTexto(r)}</span><span>🌡 ${tempTexto(r)}</span></div>
+      <button class="add" data-semana="${r.id}">+ Semana</button>
+    </div></article>`;
+}
+function ligarCards(raiz){
+  raiz.querySelectorAll("[data-abrir]").forEach(el=>el.addEventListener("click",()=>abrirReceita(el.dataset.abrir)));
+  raiz.querySelectorAll(".card .foto img").forEach((img,i)=>{
+    const card=img.closest(".card"), h=card.querySelector("[data-abrir]");
+    if(h) img.addEventListener("click",()=>abrirReceita(h.dataset.abrir));
+  });
+  raiz.querySelectorAll("[data-fav]").forEach(el=>el.addEventListener("click",e=>{
+    e.stopPropagation(); alternarFav(el.dataset.fav);
+    if(telaAtual==="catalogo") renderGrade(); else if(telaAtual==="favoritos") renderFavoritos();
+  }));
+  raiz.querySelectorAll("[data-semana]").forEach(el=>el.addEventListener("click",()=>pedirDia(el.dataset.semana)));
+}
+function renderGrade(){
+  const lista=filtradas();
+  $("#contagem").textContent = lista.length===receitas.length
+    ? "180 receitas equilibradas para sair do básico"
+    : lista.length+" receita"+(lista.length===1?"":"s")+" com esses filtros";
+  $("#grade").innerHTML = lista.length ? lista.map(cardHTML).join("")
+    : `<div class="vazio" style="grid-column:1/-1"><b>Nada por aqui… ainda</b>Afrouxe um filtro: aumente o tempo ou troque o ingrediente.</div>`;
+  ligarCards($("#grade"));
+}
+function renderCatalogo(){
+  $("#tela-catalogo").innerHTML = `
+    <header class="topo">
+      <img class="fundo" src="img/frango.jpg" alt="">
+      <div class="veu"></div>
+      <div class="conteudo">
+        <div class="eyebrow">Meu Menu Air Fryer</div>
+        <h1>Tenho frango e 20 minutos. E agora?</h1>
+        <p>Escolha pelo tempo e pelo ingrediente. A semana e a lista saem prontas.</p>
+      </div>
+    </header>
+    <div class="faixa-stats">
+      <div class="stat"><b>180</b><span>receitas</span></div>
+      <div class="stat"><b>6</b><span>categorias</span></div>
+      <div class="stat"><b>7 dias</b><span>de semana</span></div>
+      <div class="stat"><b>1</b><span>lista pronta</span></div>
+    </div>
+    <div class="busca"><input id="busca" type="search" placeholder="Buscar receita… ex.: coxinha, tilápia, bolo" value="${esc(filtros.busca)}"></div>
+    <div class="chips" id="chips-categoria">${CATEGORIAS.map(c=>
+      `<button class="chip ${filtros.categoria===c?"ativo":""}" data-cat="${esc(c)}">${esc(c==="Todas"?"Todas":c.split(" e ")[0])}</button>`).join("")}</div>
+    <div class="rotulo-filtro">Tempo total (preparo + air fryer)</div>
+    <div class="chips" id="chips-tempo">${[[0,"Qualquer tempo"],[20,"Até 20 min"],[30,"Até 30 min"],[45,"Até 45 min"]].map(([v,t])=>
+      `<button class="chip ${filtros.tempo===v?"ativo":""}" data-tempo="${v}">${t}</button>`).join("")}</div>
+    <div class="rotulo-filtro">Ingrediente que você tem em casa</div>
+    <div class="chips" id="chips-ing">${ING_RAPIDOS.map(i=>
+      `<button class="chip ${filtros.ingrediente===i?"ativo":""}" data-ing="${i}">${i}</button>`).join("")}</div>
+    <p class="contagem" id="contagem"></p>
+    <div class="grade" id="grade"></div>`;
+  $("#busca").addEventListener("input",e=>{filtros.busca=e.target.value;renderGrade();});
+  $("#chips-categoria").addEventListener("click",e=>{
+    const b=e.target.closest("[data-cat]"); if(!b)return;
+    filtros.categoria=b.dataset.cat; renderCatalogo();
+  });
+  $("#chips-tempo").addEventListener("click",e=>{
+    const b=e.target.closest("[data-tempo]"); if(!b)return;
+    filtros.tempo=parseInt(b.dataset.tempo,10); renderCatalogo();
+  });
+  $("#chips-ing").addEventListener("click",e=>{
+    const b=e.target.closest("[data-ing]"); if(!b)return;
+    filtros.ingrediente = filtros.ingrediente===b.dataset.ing ? "" : b.dataset.ing;
+    renderCatalogo();
+  });
+  renderGrade();
+}
+
+/* ---------- favoritos ---------- */
+function alternarFav(id){
+  favoritos.has(id) ? favoritos.delete(id) : favoritos.add(id);
+  LS.set("favoritos",[...favoritos]);
+  avisar(favoritos.has(id) ? "Guardada nos favoritos ♥" : "Removida dos favoritos");
+}
+function renderFavoritos(){
+  const lista=receitas.filter(r=>favoritos.has(r.id));
+  $("#tela-favoritos").innerHTML = `
+    <div class="cabecalho"><div class="eyebrow">Suas queridinhas</div>
+      <h1>Favoritos</h1><p>As receitas que você marcou com ♥ ficam aqui, neste aparelho.</p></div>
+    ${lista.length ? `<div class="grade">${lista.map(cardHTML).join("")}</div>`
+      : `<div class="vazio"><b>Nenhum favorito ainda</b>Toque no ♡ de uma receita e ela mora aqui.</div>`}`;
+  ligarCards($("#tela-favoritos"));
+}
+
+/* ---------- receita passo a passo ---------- */
+function abrirReceita(id){
+  receitaAberta=porId[id]; if(!receitaAberta) return;
+  porcoesReceita = porcoesBase(receitaAberta)===2 ? 2 : 4;
+  renderReceita(); mostrar("receita");
+}
+function renderReceita(){
+  const r=receitaAberta, base=porcoesBase(r), fator=porcoesReceita/base;
+  const fav=favoritos.has(r.id);
+  const espera = r.tempo_espera_min ? `<div class="meta-box"><b>${Array.isArray(r.tempo_espera_min)?r.tempo_espera_min.join("–"):r.tempo_espera_min} min</b><span>espera</span></div>` : "";
+  $("#tela-receita").innerHTML = `
+  <article class="receita">
+    <div class="foto-grande"><img src="${fotoDe(r)}" alt="">
+      <button class="voltar" id="voltar">← Receitas</button>
+      <button class="fav-grande ${fav?"ativo":""}" id="fav-receita">${fav?"♥":"♡"}</button></div>
+    <div class="miolo">
+      <div class="cat">${esc(r.categoria)}${r.heroina?" · receita-herói":""}</div>
+      <h1>${esc(r.nome)}</h1>
+      <p class="rendimento">${esc(r.rendimento)}</p>
+      <div class="metas">
+        <div class="meta-box"><b>${tempoTexto(r)}</b><span>tempo total</span></div>
+        <div class="meta-box"><b>${tempTexto(r)}</b><span>air fryer</span></div>
+        <div class="meta-box"><b>${r.tempo_preparo_min} min</b><span>preparo</span></div>
+        ${espera}
+      </div>
+      ${r.observacao_tempo?`<p class="rendimento">⏱ ${esc(r.observacao_tempo)}</p>`:""}
+      ${r.temperatura_descricao?`<p class="rendimento">🌡 ${esc(r.temperatura_descricao)}</p>`:""}
+      <h2>Ingredientes</h2>
+      <div class="porcoes"><span>Para quantas pessoas?</span>
+        <div class="seg">
+          <button data-porcoes="2" class="${porcoesReceita===2?"ativo":""}">2</button>
+          <button data-porcoes="4" class="${porcoesReceita===4?"ativo":""}">4</button>
+        </div></div>
+      <ul class="ingredientes">${r.ingredientes.map(i=>
+        `<li><span>${esc(i.item)}</span><span class="qtd">${esc(qtdEscalada(i,fator))}</span></li>`).join("")}</ul>
+      <h2>Passo a passo</h2>
+      <ol class="passos">${r.preparo.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
+      <h2>Segurança e ponto certo</h2>
+      <div class="seguranca"><b>Confira antes de servir:</b> ${esc(r.seguranca)}</div>
+      <h2>Alérgenos</h2>
+      <div class="alergenos">${(r.alergenos&&r.alergenos.length?r.alergenos:["nenhum declarado"]).map(a=>`<span>${esc(a)}</span>`).join("")}</div>
+    </div>
+    <div class="acoes"><button class="btn-semana" id="add-semana-receita">+ Adicionar à minha semana</button></div>
+  </article>`;
+  $("#voltar").addEventListener("click",()=>{renderGrade();mostrar("catalogo");});
+  $("#fav-receita").addEventListener("click",()=>{alternarFav(r.id);renderReceita();});
+  $("#add-semana-receita").addEventListener("click",()=>pedirDia(r.id));
+  document.querySelectorAll("[data-porcoes]").forEach(b=>b.addEventListener("click",()=>{
+    porcoesReceita=parseInt(b.dataset.porcoes,10); renderReceita();
+  }));
+}
+
+/* ---------- semana ---------- */
+function pedirDia(id){
+  pendenteSemana=id;
+  $("#folha-subtitulo").textContent = porId[id].nome;
+  $("#dias-grade").innerHTML = DIAS.map((d,i)=>
+    `<button data-dia="${i}">${d.slice(0,3)}${(semana[i]||[]).length?" · "+semana[i].length:""}</button>`).join("");
+  $("#folha-dias").classList.add("aberta");
+}
+$("#folha-cancelar").addEventListener("click",()=>$("#folha-dias").classList.remove("aberta"));
+$("#folha-dias").addEventListener("click",e=>{
+  if(e.target.id==="folha-dias") e.target.classList.remove("aberta");
+  const b=e.target.closest("[data-dia]"); if(!b||!pendenteSemana) return;
+  const dia=b.dataset.dia;
+  semana[dia]=semana[dia]||[];
+  if(semana[dia].includes(pendenteSemana)){ avisar("Essa já está na "+DIAS[dia].toLowerCase()+" 😉"); }
+  else{
+    semana[dia].push(pendenteSemana); LS.set("semana",semana);
+    avisar(porId[pendenteSemana].nome+" → "+DIAS[dia]+" ✓");
+  }
+  pendenteSemana=null; $("#folha-dias").classList.remove("aberta");
+  mostrar(telaAtual); // atualiza badge
+  if(telaAtual==="semana") renderSemana();
+});
+function renderSemana(){
+  const total=Object.values(semana).reduce((s,a)=>s+a.length,0);
+  $("#tela-semana").innerHTML = `
+    <div class="cabecalho"><div class="eyebrow">Planejamento</div>
+      <h1>Minha semana</h1>
+      <p>Monte de segunda a domingo e a lista de compras sai consolidada, sem você somar nada na mão.</p></div>
+    <div style="padding:14px 18px 0"><div class="porcoes"><span>Semana para quantas pessoas?</span>
+      <div class="seg">
+        <button data-psemana="2" class="${porcoesSemana===2?"ativo":""}">2</button>
+        <button data-psemana="4" class="${porcoesSemana===4?"ativo":""}">4</button>
+      </div></div></div>
+    ${DIAS.map((d,i)=>{
+      const ids=semana[i]||[];
+      return `<section class="dia"><h2>${d}<small>${ids.length?ids.length+" receita"+(ids.length>1?"s":""):"livre"}</small></h2>
+        ${ids.length? ids.map(id=>{const r=porId[id]; if(!r)return"";
+          return `<div class="item-semana"><img src="${fotoDe(r)}" alt="">
+            <button class="nome" data-abrir="${id}">${esc(r.nome)}<small>⏱ ${tempoTexto(r)} · 🌡 ${tempTexto(r)}</small></button>
+            <button class="remover" data-remover="${i}:${id}" aria-label="Remover">×</button></div>`;}).join("")
+        : `<p class="nenhuma">Nada aqui ainda — toque em “+ Semana” numa receita.</p>`}
+      </section>`;}).join("")}
+    <div class="barra-acoes">
+      <button class="btn-principal" id="ver-lista" ${total?"":"disabled style='opacity:.45'"}>🧺 Ver lista de compras da semana</button>
+      ${total?`<button class="btn-limpar" id="limpar-semana">Limpar a semana e começar de novo</button>`:""}
+    </div>`;
+  document.querySelectorAll("[data-psemana]").forEach(b=>b.addEventListener("click",()=>{
+    porcoesSemana=parseInt(b.dataset.psemana,10); LS.set("porcoesSemana",porcoesSemana); renderSemana();
+  }));
+  $("#tela-semana").querySelectorAll("[data-abrir]").forEach(el=>el.addEventListener("click",()=>abrirReceita(el.dataset.abrir)));
+  $("#tela-semana").querySelectorAll("[data-remover]").forEach(el=>el.addEventListener("click",()=>{
+    const [dia,id]=el.dataset.remover.split(":");
+    semana[dia]=semana[dia].filter(x=>x!==id); LS.set("semana",semana);
+    renderSemana(); mostrar("semana");
+  }));
+  const vl=$("#ver-lista"); if(vl) vl.addEventListener("click",()=>{renderLista();mostrar("lista");});
+  const lp=$("#limpar-semana"); if(lp) lp.addEventListener("click",()=>{
+    semana={}; riscados=new Set(); LS.set("semana",semana); LS.set("riscados",[]);
+    renderSemana(); mostrar("semana"); avisar("Semana limpa. Bora montar outra?");
+  });
+}
+
+/* ---------- lista de compras consolidada ---------- */
+const ORDEM_SECOES = ["hortifruti","carnes e peixes","laticínios e ovos","padaria","mercearia","temperos e condimentos","outros"];
+function consolidarLista(){
+  const mapa=new Map(); // chave item|unidade -> {item,unidade,secao,total,textos[]}
+  for(const ids of Object.values(semana)) for(const id of ids){
+    const r=porId[id]; if(!r) continue;
+    const fator=porcoesSemana/porcoesBase(r);
+    for(const ing of r.ingredientes){
+      let unidade=ing.unidade, qtd=ing.quantidade;
+      if(typeof qtd==="number" && unidade==="kg"){ qtd*=1000; unidade="g"; }
+      const chave=semAcento(ing.item)+"|"+(typeof qtd==="number"?(unidade||""):"texto");
+      if(!mapa.has(chave)) mapa.set(chave,{item:ing.item,unidade:unidade||"",secao:ing.secao_mercado||"outros",total:0,texto:false});
+      const e=mapa.get(chave);
+      if(typeof qtd==="number") e.total+=qtd*fator; else e.texto=true;
+    }
+  }
+  const secoes={};
+  for(const e of mapa.values()) (secoes[e.secao]=secoes[e.secao]||[]).push(e);
+  for(const s of Object.values(secoes)) s.sort((a,b)=>a.item.localeCompare(b.item,"pt-BR"));
+  return secoes;
+}
+function renderLista(){
+  const secoes=consolidarLista();
+  const nomes=ORDEM_SECOES.filter(s=>secoes[s]);
+  const todos=nomes.flatMap(s=>secoes[s]);
+  const feitos=todos.filter(e=>riscados.has(semAcento(e.item)+"|"+e.unidade)).length;
+  const pct=todos.length?Math.round(feitos/todos.length*100):0;
+  $("#tela-lista").innerHTML = `
+    <div class="cabecalho"><div class="eyebrow">Mercado sem improviso</div>
+      <h1>Lista de compras</h1>
+      <p>Quantidades somadas de todas as receitas da semana, para <b>${porcoesSemana} pessoas</b>, separadas por seção do mercado. Toque para riscar o que já pegou.</p></div>
+    ${todos.length?`
+    <div class="progresso"><b>${feitos} de ${todos.length} itens</b> no carrinho (${pct}%)
+      <div class="trilho"><div class="preenche" style="width:${pct}%"></div></div></div>
+    ${nomes.map(s=>`<section class="secao-lista"><h2>${esc(s)}</h2>
+      <ul class="itens-lista">${secoes[s].map(e=>{
+        const chave=semAcento(e.item)+"|"+e.unidade;
+        const qtd=e.texto&&!e.total ? "a gosto / conferir" : fmtQtd(e.total)+(e.unidade?" "+e.unidade:"");
+        return `<li class="${riscados.has(chave)?"riscado":""}" data-riscar="${esc(chave)}">
+          <span class="caixa">${riscados.has(chave)?"✓":""}</span>
+          <span class="nome-item">${esc(e.item)}</span><span class="qtd">${esc(qtd)}</span></li>`;}).join("")}
+      </ul></section>`).join("")}
+    <div class="barra-acoes">
+      <button class="btn-principal" id="copiar-lista">Copiar lista para colar onde quiser</button>
+      <button class="btn-limpar" id="desriscar">Desriscar tudo</button>
+    </div>`
+    : `<div class="vazio"><b>A lista nasce da semana</b>Adicione receitas em “+ Semana” e volte aqui: as quantidades aparecem somadas, por seção do mercado.</div>`}`;
+  $("#tela-lista").querySelectorAll("[data-riscar]").forEach(li=>li.addEventListener("click",()=>{
+    const c=li.dataset.riscar;
+    riscados.has(c)?riscados.delete(c):riscados.add(c);
+    LS.set("riscados",[...riscados]); renderLista();
+  }));
+  const cp=$("#copiar-lista");
+  if(cp) cp.addEventListener("click",async()=>{
+    const texto=nomes.map(s=>s.toUpperCase()+"\n"+secoes[s].map(e=>
+      "- "+e.item+": "+(e.texto&&!e.total?"a gosto / conferir":fmtQtd(e.total)+(e.unidade?" "+e.unidade:""))).join("\n")).join("\n\n");
+    try{ await navigator.clipboard.writeText("Lista de compras — Meu Menu Air Fryer ("+porcoesSemana+" pessoas)\n\n"+texto); avisar("Lista copiada ✓"); }
+    catch(e){ avisar("Não consegui copiar neste aparelho"); }
+  });
+  const dr=$("#desriscar");
+  if(dr) dr.addEventListener("click",()=>{riscados=new Set();LS.set("riscados",[]);renderLista();});
+}
+
+/* ---------- entrada ---------- */
+async function entrarApp(){
+  $("#acesso").classList.add("oculto");
+  $("#app").classList.remove("oculto");
+  $("#nav").classList.remove("oculto");
+  if(!receitas.length){
+    const partes=await Promise.all([1,2,3,4,5,6,7,8,9,10].map(n=>fetch("dados/receitas-"+n+".json").then(r=>r.json())));
+    receitas=partes.flat();
+    porId=Object.fromEntries(receitas.map(r=>[r.id,r]));
+  }
+  /* semente de demonstração p/ prints e teste rápido: ?seed=demo */
+  const params=new URLSearchParams(location.search);
+  if(params.get("seed")==="demo" && !Object.keys(semana).length){
+    const achar=n=>receitas.find(r=>semAcento(r.nome).includes(semAcento(n)))?.id;
+    const heroina=n=>receitas.find(r=>r.heroina&&semAcento(r.nome).includes(semAcento(n)))?.id;
+    semana={0:[heroina("frango crocante")],1:[heroina("escondidinho")],2:[heroina("tilápia")],
+            3:[heroina("almôndegas de carne")],4:[heroina("coxinha da asa")],5:[heroina("bolo de cenoura")],6:[heroina("omelete")]};
+    for(const k of Object.keys(semana)) semana[k]=semana[k].filter(Boolean);
+    favoritos=new Set([heroina("frango crocante"),heroina("bolo de cenoura")].filter(Boolean));
+    LS.set("semana",semana); LS.set("favoritos",[...favoritos]);
+  }
+  renderCatalogo();
+  const rota=params.get("tela");
+  if(rota==="receita"){ const id=params.get("id")||receitas.find(r=>r.heroina)?.id; abrirReceita(id); }
+  else if(rota==="semana"){ renderSemana(); mostrar("semana"); }
+  else if(rota==="lista"){ renderLista(); mostrar("lista"); }
+  else if(rota==="favoritos"){ renderFavoritos(); mostrar("favoritos"); }
+  else mostrar("catalogo");
+}
+$("#btn-entrar").addEventListener("click",async()=>{
+  const token=$("#campo-token").value;
+  if(await validarToken(token)){ LS.set("token",token.trim().toUpperCase()); entrarApp(); }
+  else $("#erro-token").style.display="block";
+});
+$("#campo-token").addEventListener("keydown",e=>{ if(e.key==="Enter") $("#btn-entrar").click(); });
+
+(async()=>{
+  const params=new URLSearchParams(location.search);
+  const tokenURL=params.get("token");           // link de demonstração documentado no README
+  const salvo=LS.get("token",null);
+  if((tokenURL && await validarToken(tokenURL)) || (salvo && await validarToken(salvo))){
+    if(tokenURL) LS.set("token",tokenURL.trim().toUpperCase());
+    entrarApp();
+  }else{
+    $("#acesso").classList.remove("oculto");
+  }
+  if("serviceWorker" in navigator && location.protocol.startsWith("http"))
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>

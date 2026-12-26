@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Menu Air Fryer — Protótipo do circuito tempo → semana → lista</title>
+<style>
+  :root{
+    --creme:#FBF6EC; --papel:#FFFDF8; --oliva:#5B6B3F; --oliva-esc:#42502C;
+    --terra:#C4552D; --terra-claro:#F3D9C8; --tinta:#2B241A; --muted:#7A6F5F;
+    --linha:#E8DCC8; --ok:#3E7C4F; --raio:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--creme); color:var(--tinta)}
+  .app{max-width:480px; margin:0 auto; padding:0 18px 110px}
+  header{padding:26px 2px 6px}
+  .marca{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--terra); font-weight:800}
+  h1{font-size:32px; line-height:1.05; margin:6px 0 8px; font-weight:900; letter-spacing:-.02em}
+  h1 em{font-style:normal; color:var(--oliva)}
+  .sub{color:var(--muted); font-size:15px; line-height:1.45; margin:0}
+  .selo{display:inline-block; margin-top:12px; background:var(--terra-claro); color:var(--terra); font-weight:700; font-size:12px; padding:6px 10px; border-radius:999px}
+  .busca{margin:18px 0 10px; display:flex; gap:8px}
+  .busca input{flex:1; border:1.5px solid var(--linha); background:var(--papel); border-radius:14px; padding:13px 14px; font-size:16px; color:var(--tinta); outline:none}
+  .busca input:focus{border-color:var(--oliva)}
+  .filtros{display:flex; gap:8px; overflow-x:auto; padding:6px 2px 12px; scrollbar-width:none}
+  .filtros::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto; border:1.5px solid var(--linha); background:var(--papel); color:var(--tinta); padding:9px 14px; border-radius:999px; font-size:14px; font-weight:600; cursor:pointer}
+  .chip.ativo{background:var(--oliva); border-color:var(--oliva); color:#fff}
+  .grade{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .card{background:var(--papel); border:1px solid var(--linha); border-radius:var(--raio); overflow:hidden; display:flex; flex-direction:column}
+  .foto{height:96px; display:flex; align-items:flex-end; padding:10px; color:#fff; font-weight:900; font-size:26px; letter-spacing:-.02em}
+  .corpo{padding:12px; display:flex; flex-direction:column; gap:6px; flex:1}
+  .nome{font-weight:800; font-size:15px; line-height:1.25}
+  .meta{color:var(--muted); font-size:12.5px; line-height:1.4}
+  .acoes{margin-top:auto; display:flex; gap:8px; padding-top:8px}
+  button{font-family:inherit; cursor:pointer}
+  .btn{border:none; border-radius:12px; padding:11px 12px; font-size:13.5px; font-weight:800}
+  .btn-semana{flex:1; background:var(--terra); color:#fff}
+  .btn-semana.feito{background:var(--ok)}
+  .btn-ver{background:#F1E7D3; color:var(--tinta)}
+  .vazio{grid-column:1/-1; text-align:center; color:var(--muted); padding:34px 10px; font-size:15px; line-height:1.5}
+  h2{font-size:22px; margin:24px 0 4px; letter-spacing:-.01em}
+  .dica{color:var(--muted); font-size:14px; margin:0 0 14px; line-height:1.45}
+  .dia{background:var(--papel); border:1px solid var(--linha); border-radius:var(--raio); padding:14px; margin-bottom:10px; display:flex; align-items:center; gap:12px}
+  .dia .rotulo{font-weight:900; width:74px; flex:0 0 auto}
+  .dia .prato{flex:1; font-size:14.5px; line-height:1.35}
+  .dia .prato small{display:block; color:var(--muted); margin-top:2px}
+  .dia .tirar{border:none; background:#F1E7D3; border-radius:10px; padding:8px 10px; font-weight:800; color:var(--terra)}
+  .dia.livre .prato{color:var(--muted)}
+  .porcoes{display:flex; align-items:center; gap:10px; margin:14px 0}
+  .porcoes span{font-weight:700; font-size:14px}
+  .porcoes button{border:1.5px solid var(--linha); background:var(--papel); border-radius:999px; padding:8px 16px; font-weight:800; font-size:14px}
+  .porcoes button.ativo{background:var(--oliva); color:#fff; border-color:var(--oliva)}
+  .grupo{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--terra); font-weight:900; margin:18px 0 8px}
+  .item{background:var(--papel); border:1px solid var(--linha); border-radius:14px; padding:13px 14px; margin-bottom:8px; display:flex; gap:12px; align-items:center; font-size:15px}
+  .item input{width:20px; height:20px; accent-color:var(--oliva)}
+  .item .qtd{margin-left:auto; font-weight:800; color:var(--oliva-esc); white-space:nowrap}
+  .item.riscado{opacity:.45} .item.riscado .nome-item{text-decoration:line-through}
+  .resumo{background:var(--oliva); color:#fff; border-radius:var(--raio); padding:16px; margin-top:18px; font-size:15px; line-height:1.5}
+  .resumo b{font-size:18px}
+  nav{position:fixed; left:0; right:0; bottom:0; background:rgba(255,253,248,.96); border-top:1px solid var(--linha); backdrop-filter:blur(8px)}
+  .nav-in{max-width:480px; margin:0 auto; display:flex; padding:10px 18px calc(10px + env(safe-area-inset-bottom))}
+  nav button{flex:1; border:none; background:none; font-size:13px; font-weight:800; color:var(--muted); padding:8px 4px; border-radius:12px}
+  nav button.ativo{color:var(--terra); background:var(--terra-claro)}
+  .contagem{display:inline-block; min-width:20px; background:var(--terra); color:#fff; border-radius:999px; font-size:11px; padding:2px 6px; margin-left:4px; vertical-align:1px}
+  .modal{position:fixed; inset:0; background:rgba(43,36,26,.55); display:none; align-items:flex-end; justify-content:center; z-index:10}
+  .modal.aberto{display:flex}
+  .folha{background:var(--papel); width:100%; max-width:480px; max-height:88vh; overflow:auto; border-radius:24px 24px 0 0; padding:22px 20px 30px}
+  .folha h3{margin:0 0 6px; font-size:23px; letter-spacing:-.01em}
+  .folha .meta{margin-bottom:14px}
+  .folha h4{margin:18px 0 8px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--terra)}
+  .folha ul,.folha ol{margin:0; padding-left:20px; line-height:1.65; font-size:15px}
+  .seguranca{background:#F6ECD9; border-radius:14px; padding:13px 14px; font-size:14px; line-height:1.5; margin-top:16px}
+  .fechar{width:100%; margin-top:18px; background:var(--oliva); color:#fff; border:none; border-radius:14px; padding:15px; font-size:15px; font-weight:900}
+  .oculto{display:none}
+  .toast{position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:96px; background:var(--tinta); color:#fff; padding:12px 18px; border-radius:999px; font-size:14px; font-weight:700; opacity:0; pointer-events:none; transition:.25s; z-index:20; white-space:nowrap}
+  .toast.mostra{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  body{background:radial-gradient(circle at 15% 0%,#F3E3C2 0,transparent 42%),radial-gradient(circle at 90% 12%,#E4E7CF 0,transparent 38%),var(--creme)}
+  h1{font-family:Georgia,'Times New Roman',serif;font-size:40px;font-weight:700}
+  .marca{display:flex;align-items:center;gap:10px}
+  .marca:before{content:"";width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--terra),#E07B45);box-shadow:0 8px 18px rgba(196,85,45,.35)}
+  .hero{position:relative;margin-top:20px;border-radius:28px;overflow:hidden;box-shadow:0 24px 44px rgba(66,80,44,.28)}
+  .hero img{width:100%;height:250px;object-fit:cover;display:block}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(38,32,18,.72))}
+  .hero-chip{position:absolute;z-index:2;background:rgba(255,253,248,.94);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:900;box-shadow:0 10px 22px rgba(0,0,0,.22)}
+  .chip-a{top:16px;left:16px;color:var(--terra)}
+  .chip-b{top:16px;right:16px;color:var(--ok)}
+  .hero-stats{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:flex;gap:10px;color:#fff}
+  .hero-stats div{flex:1;background:rgba(255,253,248,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:16px;padding:10px;text-align:center}
+  .hero-stats b{display:block;font-family:Georgia,serif;font-size:24px;line-height:1}
+  .hero-stats span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
+  .card{border:none;box-shadow:0 14px 30px rgba(84,64,32,.13);border-radius:22px}
+  .foto{position:relative;height:132px;padding:0;overflow:hidden}
+  .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .tempo-badge{position:absolute;left:10px;bottom:10px;background:rgba(43,36,26,.82);color:#fff;font-size:12px;font-weight:900;padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+  .nome{font-family:Georgia,serif;font-size:17px}
+  .cat{display:inline-block;background:#EEF0DF;color:var(--oliva-esc);font-weight:900;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;margin-right:5px}
+  .chip{box-shadow:0 6px 14px rgba(84,64,32,.10)}
+  .btn-semana{box-shadow:0 10px 20px rgba(196,85,45,.30)}
+  .dia{border:none;box-shadow:0 10px 24px rgba(84,64,32,.10);border-left:6px solid var(--terra)}
+  .dia.livre{border-left-color:var(--linha)}
+  .item{border:none;box-shadow:0 8px 18px rgba(84,64,32,.08)}
+  .resumo{background:linear-gradient(140deg,var(--oliva-esc),var(--oliva) 55%,#7C8B52);box-shadow:0 18px 34px rgba(66,80,44,.30)}
+  nav{background:transparent;border-top:none}
+  .nav-in{background:rgba(43,36,26,.94);border-radius:999px;margin:0 auto 14px;max-width:440px;box-shadow:0 18px 36px rgba(43,36,26,.35);padding:8px}
+  nav button{color:#D8CDB8}
+  nav button.ativo{color:#fff;background:var(--terra)}
+  h2{font-family:Georgia,serif;font-size:27px}
+  .folha h3{font-family:Georgia,serif}
+
+  .categorias{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none}
+  .categorias::-webkit-scrollbar{display:none}
+  .categorias figure{flex:0 0 118px;margin:0;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 12px 24px rgba(84,64,32,.16)}
+  .categorias img{width:100%;height:132px;object-fit:cover;display:block}
+  .categorias figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;color:#fff;font-size:12.5px;line-height:1.25;background:linear-gradient(180deg,transparent,rgba(38,32,18,.82))}
+  .categorias figcaption b{font-size:11px;opacity:.92}
+  .folha-foto{width:100%;height:210px;object-fit:cover;border-radius:18px;margin-bottom:16px;display:block}
+  .foto{height:150px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="marca">Meu Menu Air Fryer</div>
+    <h1>Tenho <em>frango</em> e 20 minutos. E agora?</h1>
+    <p class="sub">Escolha pelo tempo e pelo ingrediente, monte a semana e saia com a lista de compras pronta.</p>
+    <div class="hero">
+      <img src="img/frango.jpg" alt="Frango crocante dourado">
+      <div class="hero-chip chip-a">20 min no cesto</div>
+      <div class="hero-chip chip-b">Lista pronta ✓</div>
+      <div class="hero-stats"><div><b>180</b><span>receitas</span></div><div><b>6</b><span>categorias</span></div><div><b>1</b><span>lista só</span></div></div>
+    </div>
+    <div class="categorias">
+      <figure><img src="img/omelete.jpg" alt=""><figcaption>Café da manhã<br><b>25 receitas</b></figcaption></figure>
+      <figure><img src="img/pao-queijo.jpg" alt=""><figcaption>Lanches<br><b>30 receitas</b></figcaption></figure>
+      <figure><img src="img/asinha.jpg" alt=""><figcaption>Proteínas<br><b>40 receitas</b></figcaption></figure>
+      <figure><img src="img/legumes.jpg" alt=""><figcaption>Legumes<br><b>30 receitas</b></figcaption></figure>
+      <figure><img src="img/escondidinho.jpg" alt=""><figcaption>Jantares<br><b>35 receitas</b></figcaption></figure>
+      <figure><img src="img/bolo-cenoura.jpg" alt=""><figcaption>Sobremesas<br><b>20 receitas</b></figcaption></figure>
+    </div>
+    <span class="selo">Protótipo visual v3 · fotos ilustrativas · 12 receitas de amostra</span>
+  </header>
+
+  <section id="vista-receitas">
+    <div class="busca"><input id="busca" type="search" placeholder="Buscar receita ou ingrediente…" aria-label="Buscar receita ou ingrediente"></div>
+    <div class="filtros" id="filtros"></div>
+    <div class="grade" id="grade"></div>
+  </section>
+
+  <section id="vista-semana" class="oculto">
+    <h2>Sua semana</h2>
+    <p class="dica">Toque em “+ Semana” numa receita e ela entra no próximo dia livre. A lista de compras se monta sozinha.</p>
+    <div id="dias"></div>
+  </section>
+
+  <section id="vista-lista" class="oculto">
+    <h2>Lista de compras</h2>
+    <p class="dica">Quantidades consolidadas das receitas da semana, agrupadas por seção do mercado.</p>
+    <div class="porcoes"><span>Cozinhar para:</span>
+      <button data-porcoes="2" class="ativo">2 pessoas</button>
+      <button data-porcoes="4">4 pessoas</button>
+    </div>
+    <div id="lista"></div>
+    <div class="resumo" id="resumo"></div>
+  </section>
+</div>
+
+<nav><div class="nav-in">
+  <button data-vista="receitas" class="ativo">Receitas</button>
+  <button data-vista="semana">Semana<span class="contagem" id="cont-semana">0</span></button>
+  <button data-vista="lista">Lista<span class="contagem" id="cont-lista">0</span></button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="folha" id="folha"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const RECEITAS=[
+ {id:1,img:"frango",nome:"Frango crocante com páprica",cat:"Proteínas",tempo:20,temp:200,ingrediente:"frango",cor:"#C4552D",itens:[["Peito de frango",400,"g","Açougue"],["Farinha de rosca",60,"g","Mercearia"],["Páprica defumada",1,"col. chá","Mercearia"],["Ovo",1,"un","Hortifruti e ovos"]],passos:["Corte o frango em tiras grossas e tempere com sal e páprica.","Passe no ovo batido e depois na farinha de rosca.","Air fryer a 200°C por 14–16 min, virando na metade."],seg:"Frango só está pronto com o centro opaco e suco claro; confira a tira mais grossa."},
+ {id:2,img:"batata",nome:"Batata rústica com alecrim",cat:"Acompanhamentos",tempo:25,temp:200,ingrediente:"batata",cor:"#B07D2B",itens:[["Batata",600,"g","Hortifruti e ovos"],["Alecrim",1,"ramo","Hortifruti e ovos"],["Azeite",1,"col. sopa","Mercearia"]],passos:["Corte em gomos com casca e seque bem.","Misture azeite, sal e alecrim.","200°C por 20–24 min, sacudindo o cesto na metade."],seg:"Não lote o cesto: gomos sobrepostos cozinham no vapor e não douram."},
+ {id:3,img:"omelete",nome:"Omelete de forno com queijo",cat:"Café da manhã",tempo:15,temp:180,ingrediente:"ovo",cor:"#D9A441",itens:[["Ovo",4,"un","Hortifruti e ovos"],["Queijo muçarela",60,"g","Frios"],["Tomate",1,"un","Hortifruti e ovos"]],passos:["Bata os ovos com sal e despeje em forma própria para air fryer.","Cubra com tomate e queijo.","180°C por 10–12 min, até firmar o centro."],seg:"Use só forma liberada para air fryer e retire com luva térmica."},
+ {id:4,img:"peixe",nome:"Tilápia com crosta de ervas",cat:"Proteínas",tempo:15,temp:190,ingrediente:"peixe",cor:"#5B7C8D",itens:[["Filé de tilápia",400,"g","Açougue"],["Farinha panko",50,"g","Mercearia"],["Limão",1,"un","Hortifruti e ovos"]],passos:["Seque os filés e tempere com sal e limão.","Cubra com panko temperada, pressionando leve.","190°C por 9–11 min, sem virar."],seg:"Peixe pronto lasca fácil e está opaco por dentro."},
+ {id:5,img:"legumes",nome:"Legumes assados da semana",cat:"Acompanhamentos",tempo:20,temp:200,ingrediente:"legumes",cor:"#5B6B3F",itens:[["Abobrinha",1,"un","Hortifruti e ovos"],["Cenoura",2,"un","Hortifruti e ovos"],["Pimentão",1,"un","Hortifruti e ovos"],["Cebola roxa",1,"un","Hortifruti e ovos"]],passos:["Corte tudo em pedaços do mesmo tamanho.","Tempere com azeite, sal e orégano.","200°C por 14–17 min, mexendo na metade."],seg:"Papel manteiga solto pode encostar na resistência; prefira direto no cesto."},
+ {id:6,img:"pao-queijo",nome:"Pão de queijo de frigideira no cesto",cat:"Lanches",tempo:15,temp:180,ingrediente:"queijo",cor:"#C98A2D",itens:[["Polvilho azedo",150,"g","Mercearia"],["Queijo minas curado",100,"g","Frios"],["Ovo",1,"un","Hortifruti e ovos"],["Leite",80,"ml","Frios"]],passos:["Misture tudo até formar massa firme.","Modele bolinhas do mesmo tamanho.","180°C por 10–12 min, até dourar leve."],seg:"Bolinhas iguais assam por igual; deixe espaço entre elas."},
+ {id:7,img:"almondegas",nome:"Almôndegas de carne com molho rápido",cat:"Refeições completas",tempo:30,temp:200,ingrediente:"carne",cor:"#8D4A2F",itens:[["Carne moída",500,"g","Açougue"],["Cebola",1,"un","Hortifruti e ovos"],["Molho de tomate",200,"g","Mercearia"],["Farinha de rosca",40,"g","Mercearia"]],passos:["Misture carne, cebola ralada, farinha e sal; modele.","200°C por 12–14 min, virando na metade.","Aqueça o molho e junte as almôndegas por 3 min."],seg:"Carne moída precisa cozinhar por completo, sem centro rosado."},
+ {id:8,img:"banana",nome:"Banana assada com canela",cat:"Sobremesas",tempo:12,temp:180,ingrediente:"banana",cor:"#A66A2C",itens:[["Banana",2,"un","Hortifruti e ovos"],["Canela",1,"col. chá","Mercearia"],["Mel",1,"col. sopa","Mercearia"]],passos:["Corte as bananas ao meio no comprimento.","Polvilhe canela e um fio de mel.","180°C por 7–9 min, até caramelizar as bordas."],seg:"Sirva quente com cuidado: a fruta retém muito calor."},
+ {id:9,img:"asinha",nome:"Coxinha da asa com alho e limão",cat:"Proteínas",tempo:30,temp:200,ingrediente:"frango",cor:"#B44A24",itens:[["Coxinha da asa",700,"g","Açougue"],["Alho",3,"dentes","Hortifruti e ovos"],["Limão",1,"un","Hortifruti e ovos"]],passos:["Marine 15 min com alho, limão e sal.","Escorra bem antes de levar ao cesto.","200°C por 22–26 min, virando duas vezes."],seg:"Asa pronta solta do osso e não mostra sangue junto ao osso."},
+ {id:10,img:"escondidinho",nome:"Escondidinho rápido de batata e frango",cat:"Refeições completas",tempo:35,temp:190,ingrediente:"frango",cor:"#7A5C33",itens:[["Batata",700,"g","Hortifruti e ovos"],["Frango desfiado",300,"g","Açougue"],["Requeijão",100,"g","Frios"],["Queijo muçarela",60,"g","Frios"]],passos:["Monte camadas de purê, frango e requeijão em forma própria.","Cubra com muçarela.","190°C por 15–18 min, até borbulhar e dourar."],seg:"Confira se o centro está bem quente antes de servir."},
+ {id:11,img:"chips",nome:"Chips de abobrinha com parmesão",cat:"Lanches",tempo:18,temp:200,ingrediente:"legumes",cor:"#6B7F45",itens:[["Abobrinha",1,"un","Hortifruti e ovos"],["Parmesão ralado",40,"g","Frios"],["Farinha panko",40,"g","Mercearia"]],passos:["Fatie fino, salgue e seque no papel-toalha.","Empane na panko com parmesão.","200°C por 10–13 min em camada única."],seg:"Camada única é o que garante crocância; faça em duas levas se preciso."},
+ {id:12,img:"bolo-cenoura",nome:"Bolo de cenoura de caneca grande",cat:"Sobremesas",tempo:25,temp:160,ingrediente:"cenoura",cor:"#C46A2D",itens:[["Cenoura",1,"un","Hortifruti e ovos"],["Farinha de trigo",120,"g","Mercearia"],["Açúcar",80,"g","Mercearia"],["Ovo",1,"un","Hortifruti e ovos"],["Óleo",60,"ml","Mercearia"]],passos:["Bata cenoura, ovo, óleo e açúcar; junte a farinha.","Despeje em forma própria untada.","160°C por 18–22 min; palito sai limpo."],seg:"Temperatura menor evita dourar por fora com centro cru."}
+];
+const DIAS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const FILTROS=[["tudo","Tudo"],["t15","Até 15 min"],["t20","Até 20 min"],["frango","Frango"],["batata","Batata"],["ovo","Ovo"],["queijo","Queijo"],["legumes","Legumes"]];
+let filtro="tudo", semana=[null,null,null,null,null,null,null], porcoes=2, riscados=new Set();
+const $=s=>document.querySelector(s);
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("mostra");setTimeout(()=>t.classList.remove("mostra"),2200)}
+function filtradas(){
+  const q=$("#busca").value.trim().toLowerCase();
+  return RECEITAS.filter(r=>{
+    if(filtro==="t15"&&r.tempo>15)return false;
+    if(filtro==="t20"&&r.tempo>20)return false;
+    if(!["tudo","t15","t20"].includes(filtro)&&r.ingrediente!==filtro)return false;
+    if(q&&!(r.nome+" "+r.cat+" "+r.ingrediente+" "+r.itens.map(i=>i[0]).join(" ")).toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+function renderFiltros(){
+  $("#filtros").innerHTML=FILTROS.map(([v,r])=>`<button class="chip ${filtro===v?"ativo":""}" data-filtro="${v}">${r}</button>`).join("");
+  document.querySelectorAll("[data-filtro]").forEach(b=>b.onclick=()=>{filtro=b.dataset.filtro;renderFiltros();renderGrade()});
+}
+function renderGrade(){
+  const lista=filtradas();
+  $("#grade").innerHTML=lista.length?lista.map(r=>{
+    const naSemana=semana.includes(r.id);
+    return `<article class="card">
+      <div class="foto"><img src="img/${r.img}.jpg" alt="${r.nome}" loading="lazy"><span class="tempo-badge">${r.tempo} min · ${r.temp}°C</span></div>
+      <div class="corpo"><div class="nome">${r.nome}</div>
+      <div class="meta"><span class="cat">${r.cat}</span> rende 2 porções</div>
+      <div class="acoes">
+        <button class="btn btn-semana ${naSemana?"feito":""}" data-semana="${r.id}">${naSemana?"Na semana ✓":"+ Semana"}</button>
+        <button class="btn btn-ver" data-ver="${r.id}">Receita</button>
+      </div></div></article>`;
+  }).join(""):`<div class="vazio">Nada com esse filtro.<br>Limpe a busca ou escolha outro ingrediente.</div>`;
+  document.querySelectorAll("[data-semana]").forEach(b=>b.onclick=()=>adicionar(+b.dataset.semana));
+  document.querySelectorAll("[data-ver]").forEach(b=>b.onclick=()=>abrirReceita(+b.dataset.ver));
+}
+function adicionar(id){
+  if(semana.includes(id)){mostrar("semana");return}
+  const livre=semana.indexOf(null);
+  if(livre===-1){toast("Semana cheia — tire um dia primeiro");return}
+  semana[livre]=id;
+  const r=RECEITAS.find(x=>x.id===id);
+  toast(`${r.nome} entrou na ${DIAS[livre].toLowerCase()}`);
+  atualizar();
+}
+function renderSemana(){
+  $("#dias").innerHTML=DIAS.map((dia,i)=>{
+    const r=RECEITAS.find(x=>x.id===semana[i]);
+    return r?`<div class="dia"><div class="rotulo">${dia}</div>
+      <div class="prato">${r.nome}<small>${r.tempo} min · ${r.temp}°C</small></div>
+      <button class="tirar" data-tirar="${i}">Tirar</button></div>`
+    :`<div class="dia livre"><div class="rotulo">${dia}</div><div class="prato">Dia livre — escolha uma receita</div></div>`;
+  }).join("");
+  document.querySelectorAll("[data-tirar]").forEach(b=>b.onclick=()=>{semana[+b.dataset.tirar]=null;atualizar()});
+}
+function consolidar(){
+  const mapa=new Map();
+  semana.filter(Boolean).forEach(id=>{
+    const r=RECEITAS.find(x=>x.id===id);
+    r.itens.forEach(([nome,qtd,un,grupo])=>{
+      const chave=nome+"|"+un;
+      const atual=mapa.get(chave)||{nome,qtd:0,un,grupo};
+      atual.qtd+=qtd*(porcoes/2); mapa.set(chave,atual);
+    });
+  });
+  return [...mapa.values()];
+}
+function fmt(n){return Number.isInteger(n)?n:String(Math.round(n*10)/10).replace(".",",")}
+function renderLista(){
+  const itens=consolidar();
+  if(!itens.length){
+    $("#lista").innerHTML=`<div class="vazio">Sua lista nasce da semana.<br>Adicione receitas e volte aqui.</div>`;
+    $("#resumo").innerHTML="Nenhuma receita na semana ainda.";
+    return;
+  }
+  const grupos=[...new Set(itens.map(i=>i.grupo))];
+  $("#lista").innerHTML=grupos.map(g=>`<div class="grupo">${g}</div>`+
+    itens.filter(i=>i.grupo===g).map(i=>{
+      const chave=i.nome+"|"+i.un;
+      return `<label class="item ${riscados.has(chave)?"riscado":""}">
+        <input type="checkbox" data-item="${chave}" ${riscados.has(chave)?"checked":""}>
+        <span class="nome-item">${i.nome}</span><span class="qtd">${fmt(i.qtd)} ${i.un}</span></label>`;
+    }).join("")).join("");
+  document.querySelectorAll("[data-item]").forEach(c=>c.onchange=()=>{
+    c.checked?riscados.add(c.dataset.item):riscados.delete(c.dataset.item); renderLista();
+  });
+  const dias=semana.filter(Boolean).length;
+  $("#resumo").innerHTML=`<b>${dias} ${dias===1?"refeição planejada":"refeições planejadas"}</b><br>${itens.length} itens para ${porcoes} pessoas. Uma ida ao mercado, sem improvisar o jantar.`;
+}
+function abrirReceita(id){
+  const r=RECEITAS.find(x=>x.id===id);
+  $("#folha").innerHTML=`<img class="folha-foto" src="img/${r.img}.jpg" alt="${r.nome}"><h3>${r.nome}</h3>
+    <div class="meta">${r.cat} · ${r.tempo} min no total · air fryer a ${r.temp}°C · rende 2 porções</div>
+    <h4>Ingredientes</h4><ul>${r.itens.map(i=>`<li>${i[0]} — ${fmt(i[1]*(porcoes/2))} ${i[2]}</li>`).join("")}</ul>
+    <h4>Modo de preparo</h4><ol>${r.passos.map(p=>`<li>${p}</li>`).join("")}</ol>
+    <div class="seguranca"><b>Segurança:</b> ${r.seg}</div>
+    <button class="fechar" id="fechar">Fechar</button>`;
+  $("#modal").classList.add("aberto");
+  $("#fechar").onclick=()=>$("#modal").classList.remove("aberto");
+}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("aberto")});
+function mostrar(vista){
+  ["receitas","semana","lista"].forEach(v=>$("#vista-"+v).classList.toggle("oculto",v!==vista));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("ativo",b.dataset.vista===vista));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>mostrar(b.dataset.vista));
+document.querySelectorAll("[data-porcoes]").forEach(b=>b.onclick=()=>{
+  porcoes=+b.dataset.porcoes;
+  document.querySelectorAll("[data-porcoes]").forEach(x=>x.classList.toggle("ativo",x===b));
+  renderLista();
+});
+$("#busca").addEventListener("input",renderGrade);
+function atualizar(){
+  renderGrade(); renderSemana(); renderLista();
+  $("#cont-semana").textContent=semana.filter(Boolean).length;
+  $("#cont-lista").textContent=consolidar().length;
+}
+renderFiltros(); atualizar();
+</script>
+</body>
+</html>

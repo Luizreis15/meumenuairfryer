@@ -1,0 +1,10 @@
+*.mp4
+*.mov
+*.pdf
+*.zip
+*.jpg
+*.jpeg
+*.png
+.env
+*secret*
+*webhook*
