@@ -29,40 +29,46 @@ input,select{font:inherit}
 .btn-principal:active{transform:scale(.99)}
 #erro-token{color:var(--terracota);font-weight:700;font-size:14px;margin-top:12px;display:none}
 .cartao-acesso .ajuda{font-size:13.5px;color:var(--suave);margin-top:14px;line-height:1.45}
-/* ---------- topo / catálogo ---------- */
-.topo{position:relative;color:var(--creme);overflow:hidden}
-.topo img.fundo{width:100%;height:238px;object-fit:cover}
-.topo .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,36,26,.18),rgba(66,80,44,.88))}
-.topo .conteudo{position:absolute;inset:auto 0 0 0;padding:18px 18px 16px}
-.topo .eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F3C9A8}
-.topo h1{font-size:31px;line-height:1.08;margin:4px 0 6px}
-.topo p{font-size:15px;opacity:.94}
-.faixa-stats{display:flex;gap:8px;padding:14px 16px 2px}
-.stat{flex:1;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:10px 6px;text-align:center}
-.stat b{display:block;font-family:Georgia,serif;font-size:20px;color:var(--oliva-escuro)}
-.stat span{font-size:11.5px;color:var(--suave);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.busca{padding:14px 16px 4px}
-.busca input{width:100%;padding:15px 16px;border:1.5px solid var(--linha);border-radius:15px;background:#fff;font-size:16px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+/* ---------- home app / catálogo ---------- */
+.app-topo{position:sticky;top:0;z-index:30;background:rgba(251,246,236,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.app-marca{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.app-logo{width:38px;height:38px;border-radius:12px;background:var(--oliva-escuro);color:var(--creme);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:23px;font-weight:bold;position:relative;flex:0 0 auto}
+.app-logo::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--terracota)}
+.app-marca h1{font-size:20px;line-height:1.05;color:var(--oliva-escuro)}
+.app-marca p{font-size:12.5px;color:var(--suave);font-weight:700;margin-top:2px}
+.busca input{width:100%;padding:13px 15px;border:1.5px solid var(--linha);border-radius:14px;background:#fff;font-size:16px;outline:none}
+.busca input:focus{border-color:var(--oliva)}
+.atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:12px 16px 2px}
+.atalho{background:var(--cartao);border:1.5px solid var(--linha);border-radius:16px;padding:11px 6px;text-align:center;font-weight:800;font-size:14px;color:var(--oliva-escuro);box-shadow:0 3px 10px rgba(43,36,26,.05)}
+.atalho .icone{display:block;font-size:21px;margin-bottom:3px}
+.atalho small{display:block;color:var(--suave);font-size:11.5px;font-weight:700;margin-top:2px}
+.atalho:active{transform:scale(.98);border-color:var(--oliva)}
+.filtros{padding-top:4px}
+.linha-filtro{display:flex;align-items:center;gap:8px;padding:8px 0 0 16px}
+.linha-filtro .rotulo{flex:0 0 74px;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--suave);line-height:1.15}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 16px 4px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:1.5px solid var(--oliva);color:var(--oliva-escuro);background:var(--cartao);font-weight:700;font-size:14px}
-.chip.ativo{background:var(--oliva);color:#fff}
-.rotulo-filtro{padding:12px 16px 0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}
+.chip{flex:0 0 auto;padding:8px 13px;border-radius:999px;border:1.5px solid var(--oliva);color:var(--oliva-escuro);background:var(--cartao);font-weight:750;font-size:13.5px}
+.chip.ativo{background:var(--oliva);color:#fff;box-shadow:0 3px 9px rgba(66,80,44,.25)}
+.chip:active{transform:scale(.97)}
+.barra-resultados{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px 0}
+.contagem{font-size:14px;color:var(--oliva-escuro);font-weight:800}
+.contagem small{display:block;color:var(--suave);font-size:12px;font-weight:650;margin-top:1px}
+.limpar-filtros{flex:0 0 auto;padding:8px 12px;border-radius:999px;background:#F6E9DC;color:var(--terracota);font-weight:850;font-size:13px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:12px 16px 16px}
 .card{background:var(--cartao);border:1px solid var(--linha);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(43,36,26,.06);text-align:left;width:100%}
 .card .foto{position:relative}
-.card .foto img{width:100%;height:118px;object-fit:cover}
+.card .foto img{width:100%;height:112px;object-fit:cover;cursor:pointer}
 .card .fav{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(251,246,236,.94);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--suave);box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .card .fav.ativo{color:var(--terracota)}
 .card .corpo{padding:11px 12px 12px}
 .card .cat{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--terracota)}
-.card h3{font-size:16.5px;line-height:1.22;margin:3px 0 8px;min-height:40px}
+.card h3{font-size:16.5px;line-height:1.22;margin:3px 0 8px;min-height:40px;cursor:pointer}
 .card .meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--oliva-escuro)}
 .card .meta span{background:#EFF2E2;border-radius:999px;padding:4px 8px}
 .card .add{margin-top:11px;width:100%;padding:10px;border-radius:11px;background:var(--oliva);color:#fff;font-weight:800;font-size:14px}
 .vazio{padding:44px 28px;text-align:center;color:var(--suave);line-height:1.5}
 .vazio b{color:var(--tinta);font-family:Georgia,serif;font-size:20px;display:block;margin-bottom:6px}
-.contagem{padding:2px 16px 0;font-size:13.5px;color:var(--suave);font-weight:600}
 /* ---------- receita ---------- */
 .receita .foto-grande{position:relative}
 .receita .foto-grande img{width:100%;height:272px;object-fit:cover}
@@ -346,42 +352,58 @@ function ligarCards(raiz){
 }
 function renderGrade(){
   const lista=filtradas();
-  $("#contagem").textContent = lista.length===receitas.length
-    ? "180 receitas equilibradas para sair do básico"
-    : lista.length+" receita"+(lista.length===1?"":"s")+" com esses filtros";
+  const ativos=[];
+  if(filtros.busca) ativos.push('"'+filtros.busca+'"');
+  if(filtros.categoria!=="Todas") ativos.push(filtros.categoria.split(" e ")[0]);
+  if(filtros.tempo) ativos.push("até "+filtros.tempo+" min");
+  if(filtros.ingrediente) ativos.push(filtros.ingrediente);
+  $("#contagem").innerHTML = lista.length+" receita"+(lista.length===1?"":"s")+
+    "<small>"+(ativos.length?esc(ativos.join(" · ")):"180 equilibradas · toque e monte sua semana")+"</small>";
+  $("#limpar-filtros").classList.toggle("oculto", ativos.length===0);
   $("#grade").innerHTML = lista.length ? lista.map(cardHTML).join("")
     : `<div class="vazio" style="grid-column:1/-1"><b>Nada por aqui… ainda</b>Afrouxe um filtro: aumente o tempo ou troque o ingrediente.</div>`;
   ligarCards($("#grade"));
 }
 function renderCatalogo(){
+  const totalSemana=Object.values(semana).reduce((s,a)=>s+a.length,0);
   $("#tela-catalogo").innerHTML = `
-    <header class="topo">
-      <img class="fundo" src="img/frango.jpg" alt="">
-      <div class="veu"></div>
-      <div class="conteudo">
-        <div class="eyebrow">Meu Menu Air Fryer</div>
-        <h1>Tenho frango e 20 minutos. E agora?</h1>
-        <p>Escolha pelo tempo e pelo ingrediente. A semana e a lista saem prontas.</p>
+    <header class="app-topo">
+      <div class="app-marca">
+        <div class="app-logo">M</div>
+        <div><h1>Meu Menu Air Fryer</h1><p>180 receitas · semana · lista pronta</p></div>
       </div>
+      <div class="busca"><input id="busca" type="search" placeholder="Buscar receita ou ingrediente…" value="${esc(filtros.busca)}" aria-label="Buscar receita"></div>
     </header>
-    <div class="faixa-stats">
-      <div class="stat"><b>180</b><span>receitas</span></div>
-      <div class="stat"><b>6</b><span>categorias</span></div>
-      <div class="stat"><b>7 dias</b><span>de semana</span></div>
-      <div class="stat"><b>1</b><span>lista pronta</span></div>
+    <div class="atalhos">
+      <button class="atalho" data-atalho="semana"><span class="icone">🗓️</span>Semana<small>${totalSemana?totalSemana+" receita"+(totalSemana===1?"":"s")+" montada"+(totalSemana===1?"":"s"):"montar agora"}</small></button>
+      <button class="atalho" data-atalho="lista"><span class="icone">🧺</span>Lista<small>compras pronta</small></button>
+      <button class="atalho" data-atalho="favoritos"><span class="icone">♥</span>Favoritos<small>${favoritos.size?favoritos.size+" guardada"+(favoritos.size===1?"":"s"):"suas queridinhas"}</small></button>
     </div>
-    <div class="busca"><input id="busca" type="search" placeholder="Buscar receita… ex.: coxinha, tilápia, bolo" value="${esc(filtros.busca)}"></div>
-    <div class="chips" id="chips-categoria">${CATEGORIAS.map(c=>
-      `<button class="chip ${filtros.categoria===c?"ativo":""}" data-cat="${esc(c)}">${esc(c==="Todas"?"Todas":c.split(" e ")[0])}</button>`).join("")}</div>
-    <div class="rotulo-filtro">Tempo total (preparo + air fryer)</div>
-    <div class="chips" id="chips-tempo">${[[0,"Qualquer tempo"],[20,"Até 20 min"],[30,"Até 30 min"],[45,"Até 45 min"]].map(([v,t])=>
-      `<button class="chip ${filtros.tempo===v?"ativo":""}" data-tempo="${v}">${t}</button>`).join("")}</div>
-    <div class="rotulo-filtro">Ingrediente que você tem em casa</div>
-    <div class="chips" id="chips-ing">${ING_RAPIDOS.map(i=>
-      `<button class="chip ${filtros.ingrediente===i?"ativo":""}" data-ing="${i}">${i}</button>`).join("")}</div>
-    <p class="contagem" id="contagem"></p>
+    <div class="filtros" aria-label="Filtros de receitas">
+      <div class="linha-filtro"><div class="rotulo">Categoria</div>
+        <div class="chips" id="chips-categoria">${CATEGORIAS.map(c=>
+          `<button class="chip ${filtros.categoria===c?"ativo":""}" data-cat="${esc(c)}" aria-pressed="${filtros.categoria===c}">${esc(c==="Todas"?"Todas":c.split(" e ")[0])}</button>`).join("")}</div></div>
+      <div class="linha-filtro"><div class="rotulo">Tempo total</div>
+        <div class="chips" id="chips-tempo">${[[0,"Qualquer"],[20,"Até 20 min"],[30,"Até 30 min"],[45,"Até 45 min"]].map(([v,t])=>
+          `<button class="chip ${filtros.tempo===v?"ativo":""}" data-tempo="${v}" aria-pressed="${filtros.tempo===v}">${t}</button>`).join("")}</div></div>
+      <div class="linha-filtro"><div class="rotulo">Tenho em casa</div>
+        <div class="chips" id="chips-ing">
+          <button class="chip ${!filtros.ingrediente?"ativo":""}" data-ing="" aria-pressed="${!filtros.ingrediente}">Qualquer</button>
+          ${ING_RAPIDOS.map(i=>
+          `<button class="chip ${filtros.ingrediente===i?"ativo":""}" data-ing="${i}" aria-pressed="${filtros.ingrediente===i}">${i}</button>`).join("")}</div></div>
+    </div>
+    <div class="barra-resultados">
+      <p class="contagem" id="contagem"></p>
+      <button class="limpar-filtros oculto" id="limpar-filtros">Limpar filtros ×</button>
+    </div>
     <div class="grade" id="grade"></div>`;
   $("#busca").addEventListener("input",e=>{filtros.busca=e.target.value;renderGrade();});
+  document.querySelectorAll("[data-atalho]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.atalho==="semana") renderSemana();
+    if(b.dataset.atalho==="lista") renderLista();
+    if(b.dataset.atalho==="favoritos") renderFavoritos();
+    mostrar(b.dataset.atalho);
+  }));
   $("#chips-categoria").addEventListener("click",e=>{
     const b=e.target.closest("[data-cat]"); if(!b)return;
     filtros.categoria=b.dataset.cat; renderCatalogo();
@@ -392,7 +414,11 @@ function renderCatalogo(){
   });
   $("#chips-ing").addEventListener("click",e=>{
     const b=e.target.closest("[data-ing]"); if(!b)return;
-    filtros.ingrediente = filtros.ingrediente===b.dataset.ing ? "" : b.dataset.ing;
+    filtros.ingrediente=b.dataset.ing;
+    renderCatalogo();
+  });
+  $("#limpar-filtros").addEventListener("click",()=>{
+    filtros={busca:"",categoria:"Todas",tempo:0,ingrediente:""};
     renderCatalogo();
   });
   renderGrade();
